@@ -1,35 +1,38 @@
 function KitchenBoard() {
   return (
-    <section className="min-h-screen bg-sky-50 p-6 text-slate-800">
+    <section className="min-h-screen bg-sky-100 p-6 text-slate-800">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 className="text-2xl font-bold">Kitchen board</h1>
-            <p className="text-sm text-slate-500">
-              Orders sent from the floor appear here
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <input
-              type="text"
-              placeholder="Search by table or item..."
-              className="w-56 rounded-xl border border-sky-200 bg-white px-4 py-2 text-sm outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-200"
-            />
-            <select className="rounded-xl border border-sky-200 bg-white px-3 py-2 text-sm outline-none">
-              <option>Oldest first</option>
-              <option>Newest first</option>
-              <option>By table</option>
-            </select>
-            <label className="flex items-center gap-2 text-sm text-slate-600">
-              <input type="checkbox" className="h-4 w-4 accent-sky-500" />
-              Show served
-            </label>
+        {/* Header Card */}
+        <div className="mb-6 rounded-2xl bg-white p-5 shadow-md ring-1 ring-sky-200/50">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 className="text-2xl font-bold text-slate-900">Kitchen board</h1>
+              <p className="text-sm text-slate-500">
+                Orders sent from the floor appear here
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <input
+                type="text"
+                placeholder="Search by table or item..."
+                className="w-56 rounded-xl border border-sky-200 bg-sky-50 px-4 py-2 text-sm outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-200 focus:bg-white transition-colors"
+              />
+              <select className="rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 text-sm outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-200 focus:bg-white transition-colors">
+                <option>Oldest first</option>
+                <option>Newest first</option>
+                <option>By table</option>
+              </select>
+              <label className="flex items-center gap-2 text-sm text-slate-600">
+                <input type="checkbox" className="h-4 w-4 accent-sky-500" />
+                Show served
+              </label>
+            </div>
           </div>
         </div>
 
         <div className="grid gap-5 md:grid-cols-3">
           {/* New */}
-          <div className="rounded-2xl bg-sky-100/70 p-4">
+          <div className="rounded-2xl bg-white p-4 shadow-lg shadow-sky-200/50 ring-1 ring-sky-200/50">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="font-semibold text-sky-900">New</h2>
               <span className="rounded-full bg-sky-500 px-2.5 py-0.5 text-xs font-bold text-white">
@@ -37,7 +40,7 @@ function KitchenBoard() {
               </span>
             </div>
             <div className="space-y-3">
-              <div className="rounded-xl bg-white p-4 shadow-sm ring-1 ring-sky-100">
+              <div className="rounded-xl bg-sky-50 p-4 shadow-sm border border-sky-200">
                 <div className="mb-2 flex items-center justify-between">
                   <p className="font-bold">#1042 · Table 4</p>
                   <span className="text-xs font-medium text-slate-400">
@@ -60,7 +63,7 @@ function KitchenBoard() {
                 </button>
               </div>
 
-              <div className="rounded-xl bg-white p-4 shadow-sm ring-1 ring-sky-100">
+              <div className="rounded-xl bg-white p-4 shadow-sm border border-sky-200">
                 <div className="mb-2 flex items-center justify-between">
                   <p className="font-bold">#1043 · Takeaway</p>
                   <span className="text-xs font-medium text-slate-400">
@@ -78,7 +81,7 @@ function KitchenBoard() {
           </div>
 
           {/* Preparing */}
-          <div className="rounded-2xl bg-indigo-100/70 p-4">
+          <div className="rounded-2xl bg-white p-4 shadow-lg shadow-indigo-200/50 ring-1 ring-indigo-200/50">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="font-semibold text-indigo-900">Preparing</h2>
               <span className="rounded-full bg-indigo-500 px-2.5 py-0.5 text-xs font-bold text-white">
@@ -86,7 +89,7 @@ function KitchenBoard() {
               </span>
             </div>
             <div className="space-y-3">
-              <div className="rounded-xl bg-white p-4 shadow-sm ring-1 ring-indigo-100">
+              <div className="rounded-xl bg-indigo-50 p-4 shadow-sm border border-indigo-200">
                 <div className="mb-2 flex items-center justify-between">
                   <p className="font-bold">#1041 · Table 2</p>
                   <span className="text-xs font-medium text-red-500">
@@ -122,7 +125,7 @@ function KitchenBoard() {
           </div>
 
           {/* Ready */}
-          <div className="rounded-2xl bg-emerald-100/70 p-4">
+          <div className="rounded-2xl bg-white p-4 shadow-lg shadow-emerald-200/50 ring-1 ring-emerald-200/50">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="font-semibold text-emerald-900">Ready to serve</h2>
               <span className="rounded-full bg-emerald-500 px-2.5 py-0.5 text-xs font-bold text-white">
@@ -130,7 +133,7 @@ function KitchenBoard() {
               </span>
             </div>
             <div className="space-y-3">
-              <div className="rounded-xl bg-white p-4 shadow-sm ring-1 ring-emerald-100">
+              <div className="rounded-xl bg-emerald-50 p-4 shadow-sm border border-emerald-200">
                 <div className="mb-2 flex items-center justify-between">
                   <p className="font-bold">#1040 · Table 1</p>
                   <span className="text-xs font-medium text-emerald-600">

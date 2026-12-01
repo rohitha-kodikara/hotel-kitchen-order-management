@@ -1,17 +1,18 @@
 function MenuManager() {
   return (
-    <section className="min-h-screen bg-emerald-50 p-6 text-slate-800">
+    <section className="min-h-screen bg-emerald-100 p-6 text-slate-800">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-6">
-          <h1 className="text-2xl font-bold">Menu manager</h1>
-          <p className="text-sm text-slate-500">
+        {/* Header Card */}
+        <div className="mb-6 rounded-2xl bg-white p-5 shadow-md ring-1 ring-emerald-200/50">
+          <h1 className="text-2xl font-bold text-slate-900">Menu manager</h1>
+          <p className="text-sm text-slate-500 mt-1">
             Add dishes, change prices and mark items sold out
           </p>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
           {/* Add / edit form */}
-          <form className="h-fit rounded-2xl bg-white p-5 shadow-sm ring-1 ring-emerald-100">
+          <form className="h-fit rounded-2xl bg-white p-5 shadow-lg shadow-emerald-200/50 ring-1 ring-emerald-200/50">
             <h2 className="mb-4 text-lg font-bold">Add new item</h2>
 
             <label className="mb-1 block text-sm font-medium text-slate-600">
@@ -20,13 +21,13 @@ function MenuManager() {
             <input
               type="text"
               placeholder="e.g. Cappuccino"
-              className="mb-3 w-full rounded-lg border border-emerald-200 px-3 py-2 text-sm outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100"
+              className="mb-3 w-full rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors"
             />
 
             <label className="mb-1 block text-sm font-medium text-slate-600">
               Category
             </label>
-            <select className="mb-3 w-full rounded-lg border border-emerald-200 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-400">
+            <select className="mb-3 w-full rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors">
               <option>Coffee</option>
               <option>Tea</option>
               <option>Bakery</option>
@@ -42,7 +43,7 @@ function MenuManager() {
                 <input
                   type="number"
                   placeholder="0"
-                  className="w-full rounded-lg border border-emerald-200 px-3 py-2 text-sm outline-none focus:border-emerald-400"
+                  className="w-full rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors"
                 />
               </div>
               <div>
@@ -52,7 +53,7 @@ function MenuManager() {
                 <input
                   type="number"
                   placeholder="5"
-                  className="w-full rounded-lg border border-emerald-200 px-3 py-2 text-sm outline-none focus:border-emerald-400"
+                  className="w-full rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors"
                 />
               </div>
             </div>
@@ -64,7 +65,7 @@ function MenuManager() {
               type="text"
               placeholder="☕"
               maxLength={2}
-              className="mb-3 w-20 rounded-lg border border-emerald-200 px-3 py-2 text-center text-lg outline-none focus:border-emerald-400"
+              className="mb-3 w-20 rounded-lg border border-emerald-300 bg-white px-3 py-2 text-center text-lg outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors"
             />
 
             <label className="mb-4 flex items-center gap-2 text-sm text-slate-600">
@@ -91,35 +92,38 @@ function MenuManager() {
           </form>
 
           {/* Menu list */}
-          <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-emerald-100">
+          <div className="rounded-2xl bg-white p-5 shadow-lg shadow-emerald-200/50 ring-1 ring-emerald-200/50">
             <div className="mb-4 flex flex-wrap items-center gap-3">
               <input
                 type="text"
                 placeholder="Search items..."
-                className="min-w-48 flex-1 rounded-lg border border-emerald-200 px-3 py-2 text-sm outline-none focus:border-emerald-400"
+                className="min-w-48 flex-1 rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors"
               />
-              <select className="rounded-lg border border-emerald-200 bg-white px-3 py-2 text-sm outline-none">
+              <select className="rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors">
                 <option>All categories</option>
                 <option>Coffee</option>
                 <option>Tea</option>
                 <option>Bakery</option>
               </select>
               <label className="flex items-center gap-2 text-sm text-slate-600">
-                <input type="checkbox" className="h-4 w-4 accent-emerald-500" />
+                <input
+                  type="checkbox"
+                  className="h-4 w-4 accent-emerald-500 border-emerald-300 rounded focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors"
+                />
                 Sold out only
               </label>
             </div>
 
-            <div className="mb-3 flex items-center justify-between rounded-lg bg-emerald-50 px-4 py-2 text-sm">
+            <div className="mb-3 flex items-center justify-between rounded-lg bg-emerald-100 px-4 py-2 text-sm">
               <span className="text-slate-600">2 items selected</span>
               <div className="flex gap-2">
-                <button className="rounded-md bg-white px-3 py-1 font-medium text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-100">
+                <button className="rounded-md bg-emerald-50 px-3 py-1 font-medium text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-100">
                   Mark sold out
                 </button>
-                <button className="rounded-md bg-white px-3 py-1 font-medium text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-100">
+                <button className="rounded-md bg-emerald-50 px-3 py-1 font-medium text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-100">
                   Mark available
                 </button>
-                <button className="rounded-md bg-white px-3 py-1 font-medium text-red-500 ring-1 ring-red-200 hover:bg-red-50">
+                <button className="rounded-md bg-red-50 px-3 py-1 font-medium text-red-500 ring-1 ring-red-200 hover:bg-red-100">
                   Delete
                 </button>
               </div>
@@ -136,9 +140,9 @@ function MenuManager() {
                 <input
                   type="number"
                   defaultValue={650}
-                  className="w-24 rounded-lg border border-emerald-200 px-2 py-1 text-right text-sm outline-none focus:border-emerald-400"
+                  className="w-24 rounded-lg border border-emerald-300 bg-white px-2 py-1 text-right text-sm outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors"
                 />
-                <button className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">
+                <button className="rounded-md bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">
                   Available
                 </button>
                 <div className="flex gap-1">
@@ -149,10 +153,10 @@ function MenuManager() {
                     ↓
                   </button>
                 </div>
-                <button className="text-sm font-medium text-emerald-600 hover:underline">
+                <button className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-1 text-sm font-medium text-emerald-700 hover:bg-emerald-100">
                   Edit
                 </button>
-                <button className="text-sm font-medium text-red-500 hover:underline">
+                <button className="rounded-md border border-red-200 bg-red-50 px-2 py-1 text-sm font-medium text-red-600 hover:bg-red-100">
                   Delete
                 </button>
               </div>
@@ -171,9 +175,9 @@ function MenuManager() {
                 <input
                   type="number"
                   defaultValue={480}
-                  className="w-24 rounded-lg border border-emerald-200 px-2 py-1 text-right text-sm outline-none focus:border-emerald-400"
+                  className="w-24 rounded-lg border border-emerald-300 bg-white px-2 py-1 text-right text-sm outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors"
                 />
-                <button className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">
+                <button className="rounded-md bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">
                   Available
                 </button>
                 <div className="flex gap-1">
@@ -184,10 +188,10 @@ function MenuManager() {
                     ↓
                   </button>
                 </div>
-                <button className="text-sm font-medium text-emerald-600 hover:underline">
+                <button className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-1 text-sm font-medium text-emerald-700 hover:bg-emerald-100">
                   Edit
                 </button>
-                <button className="text-sm font-medium text-red-500 hover:underline">
+                <button className="rounded-md border border-red-200 bg-red-50 px-2 py-1 text-sm font-medium text-red-600 hover:bg-red-100">
                   Delete
                 </button>
               </div>
@@ -206,9 +210,9 @@ function MenuManager() {
                 <input
                   type="number"
                   defaultValue={820}
-                  className="w-24 rounded-lg border border-emerald-200 px-2 py-1 text-right text-sm outline-none focus:border-emerald-400"
+                  className="w-24 rounded-lg border border-emerald-300 bg-white px-2 py-1 text-right text-sm outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors"
                 />
-                <button className="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-600">
+                <button className="rounded-md bg-red-100 px-3 py-1 text-xs font-semibold text-red-600">
                   Sold out
                 </button>
                 <div className="flex gap-1">
@@ -219,10 +223,10 @@ function MenuManager() {
                     ↓
                   </button>
                 </div>
-                <button className="text-sm font-medium text-emerald-600 hover:underline">
+                <button className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-1 text-sm font-medium text-emerald-700 hover:bg-emerald-100">
                   Edit
                 </button>
-                <button className="text-sm font-medium text-red-500 hover:underline">
+                <button className="rounded-md border border-red-200 bg-red-50 px-2 py-1 text-sm font-medium text-red-600 hover:bg-red-100">
                   Delete
                 </button>
               </div>

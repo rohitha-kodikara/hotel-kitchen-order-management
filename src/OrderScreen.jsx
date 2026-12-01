@@ -73,99 +73,100 @@ function OrderScreen() {
             </div>
           </div>
 
-          {/* Category chips card */}
-          <div className="rounded-xl bg-white border border-neutral-300 shadow-sm p-5">
-            <div className="flex gap-2 overflow-x-auto pb-1">
-              {[
-                { id: "all", label: "All", active: true },
-                { id: "coffee", label: "Coffee", active: false },
-                { id: "tea", label: "Tea", active: false },
-                { id: "bakery", label: "Bakery", active: false },
-                { id: "brunch", label: "Brunch", active: false },
-                { id: "cold", label: "Cold drinks", active: false },
-              ].map((cat) => (
-                <button
-                  key={cat.id}
-                  className={`
-                    flex-shrink-0 px-4 py-2 text-sm font-medium rounded-full transition-all
-                    ${
-                      cat.active
-                        ? "bg-neutral-900 text-white shadow-sm"
-                        : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200 border border-neutral-200"
-                    }
-                  `}
-                >
-                  {cat.label}
-                </button>
-              ))}
+          {/* Category chips + Menu grid merged card */}
+          <div className="rounded-xl bg-white border border-neutral-300 shadow-sm overflow-hidden">
+            {/* Category chips at top */}
+            <div className="p-5 border-b border-neutral-200 bg-neutral-50/50">
+              <div className="flex gap-2 overflow-x-auto pb-1">
+                {[
+                  { id: "all", label: "All", active: true },
+                  { id: "coffee", label: "Coffee", active: false },
+                  { id: "tea", label: "Tea", active: false },
+                  { id: "bakery", label: "Bakery", active: false },
+                  { id: "brunch", label: "Brunch", active: false },
+                  { id: "cold", label: "Cold drinks", active: false },
+                ].map((cat) => (
+                  <button
+                    key={cat.id}
+                    className={`
+                      flex-shrink-0 px-4 py-2 text-sm font-medium rounded-full transition-all
+                      ${
+                        cat.active
+                          ? "bg-neutral-900 text-white shadow-sm"
+                          : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200 border border-neutral-200"
+                      }
+                    `}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
-
-          {/* Menu grid card */}
-          <div className="rounded-xl bg-white border border-neutral-300 shadow-sm p-5">
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-              {[
-                {
-                  emoji: "☕",
-                  name: "Flat white",
-                  category: "Coffee",
-                  price: 650,
-                  available: true,
-                },
-                {
-                  emoji: "🥐",
-                  name: "Butter croissant",
-                  category: "Bakery",
-                  price: 480,
-                  available: true,
-                },
-                {
-                  emoji: "🍵",
-                  name: "Ceylon black tea",
-                  category: "Tea",
-                  price: 400,
-                  available: true,
-                },
-                {
-                  emoji: "🍳",
-                  name: "Egg & avocado toast",
-                  category: "Brunch",
-                  price: 1350,
-                  available: true,
-                },
-                {
-                  emoji: "🧊",
-                  name: "Iced latte",
-                  category: "Cold drinks",
-                  price: 750,
-                  available: true,
-                },
-                {
-                  emoji: "🍰",
-                  name: "Chocolate cake",
-                  category: "Bakery",
-                  price: 820,
-                  available: false,
-                },
-                {
-                  emoji: "☕",
-                  name: "Cappuccino",
-                  category: "Coffee",
-                  price: 600,
-                  available: true,
-                },
-                {
-                  emoji: "🍵",
-                  name: "Green tea",
-                  category: "Tea",
-                  price: 350,
-                  available: true,
-                },
-              ].map((item) => (
-                <button
-                  key={item.name}
-                  disabled={!item.available}
-                  className={`
+            {/* Menu grid below */}
+            <div className="p-5">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                {[
+                  {
+                    emoji: "☕",
+                    name: "Flat white",
+                    category: "Coffee",
+                    price: 650,
+                    available: true,
+                  },
+                  {
+                    emoji: "🥐",
+                    name: "Butter croissant",
+                    category: "Bakery",
+                    price: 480,
+                    available: true,
+                  },
+                  {
+                    emoji: "🍵",
+                    name: "Ceylon black tea",
+                    category: "Tea",
+                    price: 400,
+                    available: true,
+                  },
+                  {
+                    emoji: "🍳",
+                    name: "Egg & avocado toast",
+                    category: "Brunch",
+                    price: 1350,
+                    available: true,
+                  },
+                  {
+                    emoji: "🧊",
+                    name: "Iced latte",
+                    category: "Cold drinks",
+                    price: 750,
+                    available: true,
+                  },
+                  {
+                    emoji: "🍰",
+                    name: "Chocolate cake",
+                    category: "Bakery",
+                    price: 820,
+                    available: false,
+                  },
+                  {
+                    emoji: "☕",
+                    name: "Cappuccino",
+                    category: "Coffee",
+                    price: 600,
+                    available: true,
+                  },
+                  {
+                    emoji: "🍵",
+                    name: "Green tea",
+                    category: "Tea",
+                    price: 350,
+                    available: true,
+                  },
+                ].map((item) => (
+                  <button
+                    key={item.name}
+                    disabled={!item.available}
+                    className={`
                     relative group p-4 text-left rounded-lg transition-all
                     ${
                       item.available
@@ -173,26 +174,27 @@ function OrderScreen() {
                         : "bg-neutral-50 border-2 border-neutral-200 opacity-60 cursor-not-allowed"
                     }
                   `}
-                >
-                  <div className="mb-3 flex h-20 items-center justify-center rounded-lg bg-neutral-100 text-3xl">
-                    {item.emoji}
-                  </div>
-                  <p className="font-medium text-neutral-900">{item.name}</p>
-                  <p className="text-xs text-neutral-500 mt-0.5">
-                    {item.category}
-                  </p>
-                  <p className="mt-2 font-semibold text-neutral-900">
-                    Rs. {item.price.toLocaleString()}
-                  </p>
-                  {!item.available && (
-                    <span className="absolute inset-0 flex items-center justify-center rounded-lg bg-neutral-50/90">
-                      <span className="text-xs font-semibold text-red-500 uppercase tracking-wider">
-                        Sold out
+                  >
+                    <div className="mb-3 flex h-20 items-center justify-center rounded-lg bg-neutral-100 text-3xl">
+                      {item.emoji}
+                    </div>
+                    <p className="font-medium text-neutral-900">{item.name}</p>
+                    <p className="text-xs text-neutral-500 mt-0.5">
+                      {item.category}
+                    </p>
+                    <p className="mt-2 font-semibold text-neutral-900">
+                      Rs. {item.price.toLocaleString()}
+                    </p>
+                    {!item.available && (
+                      <span className="absolute inset-0 flex items-center justify-center rounded-lg bg-neutral-50/90">
+                        <span className="text-xs font-semibold text-red-500 uppercase tracking-wider">
+                          Sold out
+                        </span>
                       </span>
-                    </span>
-                  )}
-                </button>
-              ))}
+                    )}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>

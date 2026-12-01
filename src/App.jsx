@@ -33,8 +33,8 @@ function App() {
 
       {/* All three are stacked for preview. Later, show one at a time. */}
       {/* <OrderScreen /> */}
-      <KitchenBoard />
-      {/* <MenuManager /> */}
+      {/* <KitchenBoard /> */}
+      <MenuManager />
     </div>
   );
 }
