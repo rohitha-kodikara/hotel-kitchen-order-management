@@ -1,4 +1,4 @@
-export const users = [
+const users = [
   {
     id: 1,
     username: "nimal",
@@ -13,8 +13,8 @@ export const users = [
   },
   {
     id: 3,
-    username: "amal",
-    password: "amal123",
+    username: "rohitha",
+    password: "rohitha123",
     role: "manager",
   },
   {
@@ -30,3 +30,20 @@ export const users = [
     role: "manager",
   },
 ];
+
+const menuCategories = [
+  {
+    id: 1,
+    name: "Coffee",
+  },
+  {
+    id: 2,
+    name: "Tea",
+  },
+  {
+    id: 3,
+    name: "Bakery",
+  },
+];
+
+export { users, menuCategories };

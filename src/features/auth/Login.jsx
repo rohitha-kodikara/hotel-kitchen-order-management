@@ -9,6 +9,7 @@ function Login() {
     username: "",
     password: "",
   });
+  const [loginError, setLoginError] = useState("");
 
   const dispatch = useDispatch();
 
@@ -17,14 +18,14 @@ function Login() {
   //login validation function
   function validateLoginData(data) {
     if (!data.username || !data.password) {
-      alert("Please fill in both fields.");
+      setLoginError("Please fill in both fields.");
       return false;
     }
 
     const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{4,}$/;
 
     if (!passwordPattern.test(data.password)) {
-      alert(
+      setLoginError(
         "Password must contain at least 4 characters, one letter and one number.",
       );
       return false;
@@ -46,7 +47,7 @@ function Login() {
     );
 
     if (!loggedUser) {
-      alert("Username or password is incorrect.");
+      setLoginError("Username or password is incorrect.");
       return;
     }
 
@@ -59,7 +60,7 @@ function Login() {
     const destination = roleRoutes[loggedUser.role];
 
     if (!destination) {
-      alert("Invalid user role.");
+      setLoginError("Invalid user role.");
       return;
     }
     // Mock authentication:
@@ -110,9 +111,11 @@ function Login() {
           />
 
           {/* Show this only when the login fails */}
-          <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-600">
-            Name or password is incorrect. Please try again.
-          </p>
+          {loginError && (
+            <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-600">
+              {loginError}
+            </p>
+          )}
 
           <button
             type="submit"
