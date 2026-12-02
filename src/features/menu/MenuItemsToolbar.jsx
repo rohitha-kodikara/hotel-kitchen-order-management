@@ -11,7 +11,7 @@ const MenuItemsToolbar = () => {
       <select className="rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors">
         <option>All categories</option>
         {menuCategories.map((category) => (
-          <option key={category.id}>{category.name}</option>
+          <option key={category.id}>{category.label}</option>
         ))}
       </select>
       <label className="flex items-center gap-2 text-sm text-slate-600">
