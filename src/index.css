@@ -5,6 +5,15 @@ html, body, #root {
   @apply bg-slate-900 text-white min-h-screen;
 }
 
+button,
+a {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
 /* Shimmer animation for skeleton loaders */
 @keyframes shimmer {
   0% {

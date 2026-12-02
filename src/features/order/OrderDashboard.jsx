@@ -1,4 +1,6 @@
-function OrderScreen() {
+import React from "react";
+
+const OrderDashboard = () => {
   return (
     <section className="min-h-screen bg-yellow-100 text-amber-950">
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 lg:grid-cols-[1fr_380px] lg:px-6 lg:py-8">
@@ -323,6 +325,6 @@ function OrderScreen() {
       </div>
     </section>
   );
-}
+};
 
-export default OrderScreen;
+export default OrderDashboard;

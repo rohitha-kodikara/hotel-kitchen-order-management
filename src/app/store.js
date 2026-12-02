@@ -1,9 +1,9 @@
 import { configureStore } from "@reduxjs/toolkit";
-import postsReducer from "../features/postsSlice";
+import authReducer from "../features/auth/authSlice.js";
 
 const store = configureStore({
   reducer: {
-    posts: postsReducer,
+    auth: authReducer,
   },
 });
 

@@ -1,4 +1,6 @@
-function KitchenBoard() {
+import React from "react";
+
+const KitchenDashboard = () => {
   return (
     <section className="min-h-screen bg-sky-100 p-6 text-slate-800">
       <div className="mx-auto max-w-6xl">
@@ -6,7 +8,9 @@ function KitchenBoard() {
         <div className="mb-6 rounded-2xl bg-white p-5 shadow-md ring-1 ring-sky-200/50">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h1 className="text-2xl font-bold text-slate-900">Kitchen board</h1>
+              <h1 className="text-2xl font-bold text-slate-900">
+                Kitchen board
+              </h1>
               <p className="text-sm text-slate-500">
                 Orders sent from the floor appear here
               </p>
@@ -159,6 +163,6 @@ function KitchenBoard() {
       </div>
     </section>
   );
-}
+};
 
-export default KitchenBoard;
+export default KitchenDashboard;

@@ -1,4 +1,6 @@
-function MenuManager() {
+import { MoveDown, MoveUp } from "lucide-react";
+
+const MenuDashboard = () => {
   return (
     <section className="min-h-screen bg-emerald-100 p-6 text-slate-800">
       <div className="mx-auto max-w-6xl">
@@ -146,11 +148,11 @@ function MenuManager() {
                   Available
                 </button>
                 <div className="flex gap-1">
-                  <button className="h-7 w-7 rounded-md text-slate-500 hover:bg-emerald-50">
-                    ↑
+                  <button className="h-7 w-7 rounded-md border border-emerald-300 bg-emerald-200 text-slate-700 hover:bg-emerald-300">
+                    <MoveUp className="p-1" />
                   </button>
-                  <button className="h-7 w-7 rounded-md text-slate-500 hover:bg-emerald-50">
-                    ↓
+                  <button className="h-7 w-7 rounded-md border border-emerald-300 bg-emerald-200 text-slate-700 hover:bg-emerald-300">
+                    <MoveDown className="p-1" />
                   </button>
                 </div>
                 <button className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-1 text-sm font-medium text-emerald-700 hover:bg-emerald-100">
@@ -181,11 +183,11 @@ function MenuManager() {
                   Available
                 </button>
                 <div className="flex gap-1">
-                  <button className="h-7 w-7 rounded-md text-slate-500 hover:bg-emerald-50">
-                    ↑
+                  <button className="h-7 w-7 rounded-md border border-emerald-300 bg-emerald-200 text-slate-700 hover:bg-emerald-300">
+                    <MoveUp className="p-1" />
                   </button>
-                  <button className="h-7 w-7 rounded-md text-slate-500 hover:bg-emerald-50">
-                    ↓
+                  <button className="h-7 w-7 rounded-md border border-emerald-300 bg-emerald-200 text-slate-700 hover:bg-emerald-300">
+                    <MoveDown className="p-1" />
                   </button>
                 </div>
                 <button className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-1 text-sm font-medium text-emerald-700 hover:bg-emerald-100">
@@ -216,11 +218,11 @@ function MenuManager() {
                   Sold out
                 </button>
                 <div className="flex gap-1">
-                  <button className="h-7 w-7 rounded-md text-slate-500 hover:bg-emerald-50">
-                    ↑
+                  <button className="h-7 w-7 rounded-md border border-emerald-300 bg-emerald-200 text-slate-700 hover:bg-emerald-300">
+                    <MoveUp className="p-1" />
                   </button>
-                  <button className="h-7 w-7 rounded-md text-slate-500 hover:bg-emerald-50">
-                    ↓
+                  <button className="h-7 w-7 rounded-md border border-emerald-300 bg-emerald-200 text-slate-700 hover:bg-emerald-300">
+                    <MoveDown className="p-1" />
                   </button>
                 </div>
                 <button className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-1 text-sm font-medium text-emerald-700 hover:bg-emerald-100">
@@ -236,6 +238,6 @@ function MenuManager() {
       </div>
     </section>
   );
-}
+};
 
-export default MenuManager;
+export default MenuDashboard;
