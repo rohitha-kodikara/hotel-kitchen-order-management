@@ -32,7 +32,7 @@ const Navbar = () => {
         <Link
           to="/"
           onClick={() => dispatch(logout())}
-          className="inline-flex items-center space-x-4  bg-orange-400 rounded-lg border border-white/20 px-4 py-1.5 text-black hover:bg-white/10 hover:text-white "
+          className="inline-flex items-center space-x-4  bg-amber-400 rounded-lg border border-white/20 px-4 py-1.5 text-black hover:bg-white/10 hover:text-white "
         >
           Logout <SquareArrowRightExit size={18} />
         </Link>

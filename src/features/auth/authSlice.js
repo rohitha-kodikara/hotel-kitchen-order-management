@@ -3,6 +3,7 @@ import { createSlice } from "@reduxjs/toolkit";
 // Initial state for the auth slice
 const initialState = {
   user: null,
+  loggedIn: false,
 };
 
 const authSlice = createSlice({
@@ -13,9 +14,11 @@ const authSlice = createSlice({
     // credential checking happens before this reducer runs.
     login: (state, action) => {
       state.user = action.payload;
+      state.loggedIn = true;
     },
     logout: (state) => {
       state.user = null;
+      state.loggedIn = false;
     },
   },
 });

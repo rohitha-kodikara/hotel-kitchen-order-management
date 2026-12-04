@@ -1,6 +1,6 @@
 import React from "react";
 
-const OrderHeader = () => {
+const Header = () => {
   return (
     <div className="rounded-xl bg-white border border-neutral-300 shadow-sm p-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -37,4 +37,4 @@ const OrderHeader = () => {
   );
 };
 
-export default OrderHeader;
+export default Header;

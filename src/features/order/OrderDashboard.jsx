@@ -1,7 +1,7 @@
 import TablePicker from "./TablePicker";
-import OrderHeader from "./OrderHeader";
-import OrderMenu from "./menu/OrderMenu";
-import CurrentOrder from "./current-order/CurrentOrder";
+import OrderHeader from "./Header";
+import OrderMenu from "./order-menu/OrderMenu";
+import TableOrderCard from "./table-order/TableOrderCard";
 
 const OrderDashboard = () => {
   return (
@@ -19,7 +19,7 @@ const OrderDashboard = () => {
         </div>
 
         {/* Right: current order - contained card */}
-        <CurrentOrder />
+        <TableOrderCard />
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-import menuCategories from "../../../data/data";
+import { menuCategories } from "../../../data/data";
 import CategoryChip from "./CategoryChip";
 
 const CategoryChipList = () => {

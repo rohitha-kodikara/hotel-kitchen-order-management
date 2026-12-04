@@ -58,7 +58,8 @@ function Login() {
     };
 
     const destination = roleRoutes[loggedUser.role];
-
+    //this error message will appear only when a user with a
+    // role that is not defined in the roleRoutes object tries to log in
     if (!destination) {
       setLoginError("Invalid user role.");
       return;

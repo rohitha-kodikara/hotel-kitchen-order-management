@@ -1,20 +1,10 @@
+import { tableButtonData } from "../../data/data";
+
 const TablePicker = () => {
   return (
     <div className="rounded-xl bg-white border border-neutral-300 shadow-sm p-5">
       <div className="flex flex-wrap gap-2">
-        {[
-          { id: 1, label: "Table 1", active: false },
-          { id: 2, label: "Table 2", active: false },
-          { id: 3, label: "Table 3", active: false },
-          { id: 4, label: "Table 4", active: true },
-          { id: 5, label: "Table 5", active: false },
-          {
-            id: "takeaway",
-            label: "Takeaway",
-            active: false,
-            variant: "outline",
-          },
-        ].map((table) => (
+        {tableButtonData.map((table) => (
           <button
             key={table.id}
             className={`

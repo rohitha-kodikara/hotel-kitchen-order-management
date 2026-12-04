@@ -29,6 +29,12 @@ const users = [
     password: "nuwan123",
     role: "manager",
   },
+  {
+    id: 6,
+    username: "nayana",
+    password: "nayana123",
+    role: "admin",
+  },
 ];
 
 const menuCategories = [
@@ -107,4 +113,44 @@ const menuItems = [
   },
 ];
 
-export { users, menuCategories, menuItems };
+//order related data
+const tableOrderItems = [
+  {
+    name: "Flat white",
+    price: 650,
+    qty: 2,
+    note: "oat milk for one",
+  },
+  { name: "Butter croissant", price: 480, qty: 1, note: "" },
+  { name: "Cappuccino", price: 600, qty: 1, note: "small cup" },
+];
+
+const discountOptions = [
+  { id: "none", label: "None" },
+  { id: "staff", label: "10% staff" },
+  { id: "loyalty", label: "15% loyalty" },
+  { id: "voucher", label: "Rs. 200 voucher" },
+];
+
+const tableButtonData = [
+  { id: 1, label: "Table 1", active: false },
+  { id: 2, label: "Table 2", active: false },
+  { id: 3, label: "Table 3", active: false },
+  { id: 4, label: "Table 4", active: true },
+  { id: 5, label: "Table 5", active: false },
+  {
+    id: "takeaway",
+    label: "Takeaway",
+    active: false,
+    variant: "outline",
+  },
+];
+
+export {
+  users,
+  menuCategories,
+  menuItems,
+  tableOrderItems,
+  discountOptions,
+  tableButtonData,
+};
