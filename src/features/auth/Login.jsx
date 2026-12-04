@@ -15,7 +15,7 @@ function Login() {
 
   const navigate = useNavigate();
 
-  //login validation function
+  // Login validation function
   function validateLoginData(data) {
     if (!data.username || !data.password) {
       setLoginError("Please fill in both fields.");
@@ -34,7 +34,7 @@ function Login() {
     return true;
   }
 
-  //login form submission handler
+  // Login form submission handler
   function handleLoginForm(e) {
     e.preventDefault();
 
@@ -58,14 +58,19 @@ function Login() {
     };
 
     const destination = roleRoutes[loggedUser.role];
-    //this error message will appear only when a user with a
-    // role that is not defined in the roleRoutes object tries to log in
+
+    /*
+      This error message appears only when a user with a role that is not
+      defined in the roleRoutes object tries to log in.
+     */
     if (!destination) {
       setLoginError("Invalid user role.");
       return;
     }
-    // Mock authentication:
-    // credentials were checked against the local users list above.
+    /*
+      Mock authentication:
+      credentials were checked against the local users list above.
+     */
     dispatch(login(loggedUser));
     navigate(destination);
   }

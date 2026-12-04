@@ -113,7 +113,7 @@ const menuItems = [
   },
 ];
 
-//order related data
+// Order related data
 const tableOrderItems = [
   {
     name: "Flat white",
