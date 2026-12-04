@@ -38,7 +38,6 @@ const users = [
 ];
 
 const menuCategories = [
-  { id: "all", label: "All", active: true },
   { id: "coffee", label: "Coffee", active: false },
   { id: "tea", label: "Tea", active: false },
   { id: "bakery", label: "Bakery", active: false },

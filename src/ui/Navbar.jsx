@@ -11,13 +11,21 @@ const Navbar = () => {
   return (
     <nav className="flex items-center gap-2 bg-stone-900 px-6 py-3 text-sm text-white">
       <span className="mr-4 font-bold">☕ Brew &amp; Co POS</span>
-      <button className="rounded-lg bg-white/10 px-3 py-1.5">Orders</button>
-      <button className="rounded-lg px-3 py-1.5 text-stone-300 hover:bg-white/10">
-        Kitchen
-      </button>
-      <button className="rounded-lg px-3 py-1.5 text-stone-300 hover:bg-white/10">
-        Menu
-      </button>
+      {loggedInUser?.role === "manager" && (
+        <span className="rounded-lg px-3 py-1.5 text-stone-300 hover:bg-white/10">
+          Menu
+        </span>
+      )}
+      {loggedInUser?.role === "chef" && (
+        <span className="rounded-lg px-3 py-1.5 text-stone-300 hover:bg-white/10">
+          Kitchen
+        </span>
+      )}
+      {loggedInUser?.role === "waiter" && (
+        <span className="rounded-lg px-3 py-1.5 text-stone-300 hover:bg-white/10">
+          Orders
+        </span>
+      )}
 
       <div className="ml-auto flex items-center gap-6">
         <div className="flex items-center gap-2">

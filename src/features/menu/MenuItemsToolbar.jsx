@@ -9,7 +9,7 @@ const MenuItemsToolbar = () => {
         className="min-w-48 flex-1 rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors"
       />
       <select className="rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors">
-        <option>All categories</option>
+        <option value="all">All categories</option>
         {menuCategories.map((category) => (
           <option key={category.id}>{category.label}</option>
         ))}
