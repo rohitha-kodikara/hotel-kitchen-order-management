@@ -1,27 +1,41 @@
+import { menuCategories } from "../../../data/data";
+import { useMenuForm } from "./useMenuForm";
 const MenuItemForm = () => {
+  const { formData, errors, handleChange, handleSubmit, handleCancel } =
+    useMenuForm();
+
   return (
-    <form className="h-fit rounded-2xl bg-white p-5 shadow-lg shadow-emerald-200/50 ring-1 ring-emerald-200/50">
+    <form
+      onSubmit={handleSubmit}
+      className="h-fit rounded-2xl bg-white p-5 shadow-lg shadow-emerald-200/50 ring-1 ring-emerald-200/50"
+    >
       <h2 className="mb-4 text-lg font-bold">Add new item</h2>
 
       <label className="mb-1 block text-sm font-medium text-slate-600">
         Item name
       </label>
       <input
+        value={formData.itemName}
+        onChange={(e) => handleChange("itemName", e.target.value)}
         type="text"
         placeholder="e.g. Cappuccino"
         className="mb-3 w-full rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors"
       />
+      <span className="text-sm text-red-500">{errors.itemName}</span>
 
       <label className="mb-1 block text-sm font-medium text-slate-600">
         Category
       </label>
-      <select className="mb-3 w-full rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors">
-        <option>Coffee</option>
-        <option>Tea</option>
-        <option>Bakery</option>
-        <option>Brunch</option>
-        <option>Cold drinks</option>
+      <select
+        value={formData.category}
+        onChange={(e) => handleChange("category", e.target.value)}
+        className="mb-3 w-full rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors"
+      >
+        {menuCategories.map((category) => (
+          <option key={category.id}>{category.label}</option>
+        ))}
       </select>
+      <span className="text-sm text-red-500">{errors.category}</span>
 
       <div className="mb-3 grid grid-cols-2 gap-3">
         <div>
@@ -29,20 +43,26 @@ const MenuItemForm = () => {
             Price (Rs.)
           </label>
           <input
+            value={formData.price}
+            onChange={(e) => handleChange("price", e.target.value)}
             type="number"
             placeholder="0"
             className="w-full rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors"
           />
+          <span className="text-sm text-red-500">{errors.price}</span>
         </div>
         <div>
           <label className="mb-1 block text-sm font-medium text-slate-600">
             Prep time (min)
           </label>
           <input
+            value={formData.prepTime}
+            onChange={(e) => handleChange("prepTime", e.target.value)}
             type="number"
             placeholder="5"
             className="w-full rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors"
           />
+          <span className="text-sm text-red-500">{errors.prepTime}</span>
         </div>
       </div>
 
@@ -50,18 +70,24 @@ const MenuItemForm = () => {
         Emoji
       </label>
       <input
+        value={formData.emoji}
+        onChange={(e) => handleChange("emoji", e.target.value)}
         type="text"
         placeholder="☕"
         maxLength={2}
         className="mb-3 w-20 rounded-lg border border-emerald-300 bg-white px-3 py-2 text-center text-lg outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors"
       />
+      <span className="text-sm text-red-500">{errors.emoji}</span>
 
       <label className="mb-4 flex items-center gap-2 text-sm text-slate-600">
         <input
+          value={formData.available}
+          onChange={(e) => handleChange("available", e.target.checked)}
           type="checkbox"
           defaultChecked
           className="h-4 w-4 accent-emerald-500"
         />
+        <span className="text-sm text-red-500">{errors.available}</span>
         Available to order
       </label>
 
@@ -72,6 +98,7 @@ const MenuItemForm = () => {
         Add to menu
       </button>
       <button
+        onClick={handleCancel}
         type="button"
         className="mt-2 w-full rounded-xl border border-emerald-200 py-2.5 text-sm font-semibold text-slate-600 hover:bg-emerald-50"
       >

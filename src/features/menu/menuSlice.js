@@ -1,4 +1,4 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, nanoid } from "@reduxjs/toolkit";
 
 const initialState = {
   menuItems: [],
@@ -8,8 +8,17 @@ const initialState = {
 const menuSlice = createSlice({
   name: "menu-manager",
   initialState,
-  reducers: {},
+  reducers: {
+    addMenuItem: {
+      prepare: (menuItem) => {
+        return { payload: menuItem, id: nanoid() };
+      },
+      reducer: (state, action) => {
+        state.menuItems.push(action.payload);
+      },
+    },
+  },
 });
 
-export const { setMenuItems, setCategory } = menuSlice.actions;
+export const { addMenuItem } = menuSlice.actions;
 export default menuSlice.reducer;

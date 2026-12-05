@@ -1,0 +1,55 @@
+import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { addMenuItem } from "../menuSlice";
+import { INITIAL_FORM_DATA } from "./menuFormDefaults";
+import { validateMenuForm } from "./menuFormValidation";
+
+export function useMenuForm() {
+  const [formData, setFormData] = useState(INITIAL_FORM_DATA);
+  const [errors, setErrors] = useState({});
+
+  const dispatch = useDispatch();
+
+  //obtain menuItems to check for duplicates
+  const menuItems = useSelector((state) => state.menu.menuItems);
+
+  //update one field of the form
+  function handleChange(field, value) {
+    setFormData((prevData) => ({ ...prevData, [field]: value }));
+  }
+
+  //reset form data and errors
+  function resetForm() {
+    setFormData(INITIAL_FORM_DATA);
+    setErrors({});
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    const newErrors = validateMenuForm(formData, menuItems);
+    setErrors(newErrors);
+    if (Object.keys(newErrors).length > 0) return;
+
+    const newMenuItem = {
+      itemName: formData.itemName.trim(),
+      category: formData.category,
+      price: Number(formData.price),
+      prepTime: Number(formData.prepTime),
+      emoji: formData.emoji,
+      available: formData.available,
+    };
+
+    dispatch(addMenuItem({ newMenuItem }));
+
+    resetForm();
+  }
+
+  return {
+    formData,
+    errors,
+    handleChange,
+    handleSubmit,
+    handleCancel: resetForm,
+  };
+}

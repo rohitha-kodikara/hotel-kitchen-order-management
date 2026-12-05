@@ -1,5 +1,5 @@
 import MenuHeader from "./MenuHeader";
-import MenuItemForm from "./MenuItemForm";
+import MenuItemForm from "./menuform/MenuItemForm";
 
 import MenuItemsToolbar from "./MenuItemsToolbar";
 import BulkActionToolbar from "./BulkActionToolbar";
