@@ -4,8 +4,12 @@ import MenuItemForm from "./menuform/MenuItemForm";
 import MenuItemsToolbar from "./MenuItemsToolbar";
 import BulkActionToolbar from "./BulkActionToolbar";
 import ItemList from "./ItemList";
+import { useState } from "react";
 
 const MenuDashboard = () => {
+  //adding a edit mode state to re-use the MenuItemForm for editing purpose.
+  const [editingItem, setEditingItem] = useState(null);
+
   return (
     <section className="min-h-screen bg-emerald-100 p-6 text-slate-800">
       <div className="mx-auto max-w-6xl">
@@ -14,7 +18,11 @@ const MenuDashboard = () => {
 
         <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
           {/* Add / edit form */}
-          <MenuItemForm />
+          <MenuItemForm
+            editingItem={editingItem}
+            key={editingItem?.id}
+            setEditingItem={setEditingItem}
+          />
 
           {/* Menu list */}
           <div className="rounded-2xl bg-white p-5 shadow-lg shadow-emerald-200/50 ring-1 ring-emerald-200/50">
@@ -22,7 +30,7 @@ const MenuDashboard = () => {
 
             <BulkActionToolbar />
 
-            <ItemList />
+            <ItemList setEditingItem={setEditingItem} />
           </div>
         </div>
       </div>

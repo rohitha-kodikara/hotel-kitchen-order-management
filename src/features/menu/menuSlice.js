@@ -10,15 +10,23 @@ const menuSlice = createSlice({
   initialState,
   reducers: {
     addMenuItem: {
-      prepare: (menuItem) => {
-        return { payload: menuItem, id: nanoid() };
-      },
+      prepare: (menuItem) => ({
+        payload: { ...menuItem, id: nanoid() },
+      }),
       reducer: (state, action) => {
         state.menuItems.push(action.payload);
       },
     },
+    //update Menu Item
+    updateMenuItem: (state, action) => {
+      const { id, updatedData } = action.payload;
+      const item = state.menuItems.find((item) => item.id === id);
+      if (item) {
+        Object.assign(item, updatedData);
+      }
+    },
   },
 });
 
-export const { addMenuItem } = menuSlice.actions;
+export const { addMenuItem, updateMenuItem } = menuSlice.actions;
 export default menuSlice.reducer;

@@ -9,6 +9,9 @@ function validatePositiveInteger(value, label, max, maxMessage) {
   if (!input) return `${label} is required.`;
   if (!Number.isFinite(number)) return `Enter a valid ${label.toLowerCase()}.`;
   if (number < 0) return `${label} cannot be negative.`;
+  if (label === "Price") {
+    return "";
+  }
   if (!Number.isInteger(number)) return `${label} must be a whole number.`;
   if (number === 0) return `${label} must be greater than zero.`;
   if (number > max) return maxMessage;
@@ -17,18 +20,26 @@ function validatePositiveInteger(value, label, max, maxMessage) {
 
 //pure function:this only returns an errors object
 //an empty object means the form is valid
-export function validateMenuForm(formData, menuItems) {
+export function validateMenuForm(formData, menuItems, editingItem) {
   const errors = {};
 
   //item name (required + duplicate check)
   const normalizedName = formData.itemName.trim().toLowerCase();
-  const isDuplicate = menuItems.some(
-    (item) => item.itemName.trim().toLowerCase() === normalizedName,
-  );
 
-  if (!normalizedName) errors.itemName = "Item name is required.";
-  else if (isDuplicate)
-    errors.itemName = "An item with this name already exists.";
+  if (!normalizedName) {
+    errors.itemName = "Item name is required.";
+  } else {
+    //check for duplicates, ignoring the item being edited (if any)
+    const isDuplicate = menuItems.some(
+      (item) =>
+        item.id !== editingItem?.id &&
+        item.itemName.trim().toLowerCase() === normalizedName,
+    );
+
+    if (isDuplicate) {
+      errors.itemName = "An item with this name already exists.";
+    }
+  }
 
   //category
   if (!formData.category.trim()) errors.category = "Category is required.";
@@ -36,7 +47,6 @@ export function validateMenuForm(formData, menuItems) {
   //emoji
   if (!formData.emoji.trim()) errors.emoji = "Emoji is required.";
 
-  //price
   const priceError = validatePositiveInteger(
     formData.price,
     "Price",

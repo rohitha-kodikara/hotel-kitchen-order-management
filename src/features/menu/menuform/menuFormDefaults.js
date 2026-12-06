@@ -5,9 +5,9 @@ export const MAX_PREP_TIME = 120;
 
 export const INITIAL_FORM_DATA = {
   itemName: "",
-  category: menuCategories[0].label,
+  category: "",
   price: 0,
   prepTime: 5,
-  emoji: "☕",
-  available: true,
+  emoji: "",
+  available: false,
 };

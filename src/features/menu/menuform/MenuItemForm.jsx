@@ -1,8 +1,8 @@
 import { menuCategories } from "../../../data/data";
 import { useMenuForm } from "./useMenuForm";
-const MenuItemForm = () => {
+const MenuItemForm = ({ editingItem, setEditingItem }) => {
   const { formData, errors, handleChange, handleSubmit, handleCancel } =
-    useMenuForm();
+    useMenuForm(editingItem, setEditingItem);
 
   return (
     <form
@@ -31,6 +31,9 @@ const MenuItemForm = () => {
         onChange={(e) => handleChange("category", e.target.value)}
         className="mb-3 w-full rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors"
       >
+        <option value="" disabled>
+          Select a category
+        </option>
         {menuCategories.map((category) => (
           <option key={category.id}>{category.label}</option>
         ))}
@@ -73,7 +76,6 @@ const MenuItemForm = () => {
         value={formData.emoji}
         onChange={(e) => handleChange("emoji", e.target.value)}
         type="text"
-        placeholder="☕"
         maxLength={2}
         className="mb-3 w-20 rounded-lg border border-emerald-300 bg-white px-3 py-2 text-center text-lg outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors"
       />
@@ -81,10 +83,9 @@ const MenuItemForm = () => {
 
       <label className="mb-4 flex items-center gap-2 text-sm text-slate-600">
         <input
-          value={formData.available}
+          checked={formData.available}
           onChange={(e) => handleChange("available", e.target.checked)}
           type="checkbox"
-          defaultChecked
           className="h-4 w-4 accent-emerald-500"
         />
         <span className="text-sm text-red-500">{errors.available}</span>

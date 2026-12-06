@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { addMenuItem } from "../menuSlice";
+import { addMenuItem, updateMenuItem } from "../menuSlice";
 import { INITIAL_FORM_DATA } from "./menuFormDefaults";
 import { validateMenuForm } from "./menuFormValidation";
 
-export function useMenuForm() {
-  const [formData, setFormData] = useState(INITIAL_FORM_DATA);
+export function useMenuForm(editingItem, setEditingItem) {
+  //assign edit object data to formData if editingItem is not null.
+  const [formData, setFormData] = useState(
+    editingItem ? { ...editingItem } : INITIAL_FORM_DATA,
+  );
   const [errors, setErrors] = useState({});
 
   const dispatch = useDispatch();
@@ -27,7 +30,7 @@ export function useMenuForm() {
   function handleSubmit(e) {
     e.preventDefault();
 
-    const newErrors = validateMenuForm(formData, menuItems);
+    const newErrors = validateMenuForm(formData, menuItems, editingItem);
     setErrors(newErrors);
     if (Object.keys(newErrors).length > 0) return;
 
@@ -40,7 +43,15 @@ export function useMenuForm() {
       available: formData.available,
     };
 
-    dispatch(addMenuItem({ newMenuItem }));
+    // If editingItem is not null, update the existing item; otherwise, add a new item
+    if (editingItem) {
+      dispatch(
+        updateMenuItem({ id: editingItem.id, updatedData: newMenuItem }),
+      );
+      setEditingItem(null);
+    } else {
+      dispatch(addMenuItem(newMenuItem));
+    }
 
     resetForm();
   }
