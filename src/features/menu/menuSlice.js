@@ -30,9 +30,21 @@ const menuSlice = createSlice({
       const id = action.payload;
       state.menuItems = state.menuItems.filter((item) => item.id !== id);
     },
+    //update priceChange
+    updatePriceChange: (state, action) => {
+      const { id, newPrice } = action.payload;
+      const item = state.menuItems.find((item) => item.id === id);
+      if (item) {
+        item.price = newPrice;
+      }
+    },
   },
 });
 
-export const { addMenuItem, updateMenuItem, deleteMenuItem } =
-  menuSlice.actions;
+export const {
+  addMenuItem,
+  updateMenuItem,
+  deleteMenuItem,
+  updatePriceChange,
+} = menuSlice.actions;
 export default menuSlice.reducer;

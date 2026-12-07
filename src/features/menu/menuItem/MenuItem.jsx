@@ -2,8 +2,14 @@ import { MoveDown, MoveUp } from "lucide-react";
 import { useDispatch } from "react-redux";
 import DeleteMenuItem from "./DeleteMenuItem";
 import { deleteMenuItem } from "../menuSlice";
+import { useState } from "react";
+import { updatePriceChange } from "../menuSlice";
 
 const MenuItem = ({ item, setEditingItem, editingItem }) => {
+  const [directPriceChange, setDirectPriceChange] = useState(
+    Number(item.price).toFixed(2),
+  );
+
   const dispatch = useDispatch();
   function handleEdit() {
     setEditingItem(item);
@@ -11,6 +17,20 @@ const MenuItem = ({ item, setEditingItem, editingItem }) => {
 
   function handleDelete(id) {
     dispatch(deleteMenuItem(id));
+  }
+
+  function handlePriceChange() {
+    const value = directPriceChange.trim();
+    const newPrice = Number(value);
+
+    if (!value || !Number.isFinite(newPrice) || newPrice <= 0) {
+      setDirectPriceChange(Number(item.price).toFixed(2));
+      return;
+    } else {
+      setDirectPriceChange(null);
+    }
+
+    dispatch(updatePriceChange({ id: item.id, newPrice }));
   }
 
   return (
@@ -27,13 +47,18 @@ const MenuItem = ({ item, setEditingItem, editingItem }) => {
       </div>
       <input
         type="number"
-        // defaultValue={650}
-        value={Number(item.price).toFixed(2)}
-        onChange={(e) => {
-          e.preventDefault();
+        value={directPriceChange}
+        onChange={(e) => setDirectPriceChange(e.target.value)}
+        onBlur={handlePriceChange}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            e.currentTarget.blur();
+          }
         }}
-        className="w-24 rounded-lg border border-emerald-300 bg-white px-2 py-1 text-right text-sm outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors"
+        className="w-24 rounded-lg border border-emerald-300 bg-white px-2 py-1 text-right text-sm outline-none focus:border-blue-300 focus:ring-2 focus:ring-blue-300 hover:border-emerald-400 transition-colors"
       />
+
       <button
         className={`rounded-md bg-emerald-100 px-3 py-1 text-xs font-semibold ${item.available ? "bg-emerald-200" : "bg-red-200"}`}
       >
