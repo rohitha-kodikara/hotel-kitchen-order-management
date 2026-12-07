@@ -5,8 +5,6 @@ import MenuItemsToolbar from "./menu-items-toolbar/MenuItemsToolbar";
 import BulkActionToolbar from "./BulkActionToolbar";
 import ItemList from "./ItemList";
 import { useState } from "react";
-import { useSelector } from "react-redux";
-import { useSearchParams } from "react-router-dom";
 import { useMenuFilters } from "@/custom-hooks/useMenuFilters";
 
 const MenuDashboard = () => {

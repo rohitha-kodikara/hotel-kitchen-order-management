@@ -8,17 +8,27 @@ export function useMenuFilters() {
   //getting the menu items from the redux store
   const menuItems = useSelector((state) => state.menu.menuItems);
 
-  //getting the search query from the URL
+  //getting the values from the URL
   const searchQuery = searchParams.get("search") || "";
+  const menuCategory = searchParams.get("category") || "all";
+  const soldOutOnly = searchParams.get("soldOut") === "true";
 
   function updateSearchParams(key, value) {
     const params = new URLSearchParams(searchParams);
 
-    if (value === "" || value === null) {
+    //clears the url params if the value is empty
+    const defaultValues = {
+      search: "",
+      category: "all",
+      soldOut: "false",
+    };
+
+    if (value === null || value === defaultValues[key]) {
       params.delete(key);
     } else {
       params.set(key, value);
     }
+
     setSearchParams(params);
   }
 
@@ -26,7 +36,11 @@ export function useMenuFilters() {
     const matchedSearch = item.itemName
       .toLowerCase()
       .includes(searchQuery.toLowerCase());
-    return matchedSearch;
+    const matchedCategory =
+      menuCategory === "all" || item.category === menuCategory;
+    const matchedSoldOut = !soldOutOnly || !item.available;
+
+    return matchedSearch && matchedCategory && matchedSoldOut;
   });
 
   return {
