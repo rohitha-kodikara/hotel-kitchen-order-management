@@ -56,6 +56,13 @@ const menuSlice = createSlice({
         }
       });
     },
+    //bulk delete items
+    bulkDeleteItems: (state, action) => {
+      const idsToDelete = action.payload;
+      state.menuItems = state.menuItems.filter(
+        (item) => !idsToDelete.includes(item.id),
+      );
+    },
   },
 });
 
@@ -66,5 +73,6 @@ export const {
   updatePriceChange,
   bulkUpdateSoldOut,
   bulkUpdateAvailable,
+  bulkDeleteItems,
 } = menuSlice.actions;
 export default menuSlice.reducer;

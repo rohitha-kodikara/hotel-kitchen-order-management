@@ -7,7 +7,11 @@ import ItemList from "./ItemList";
 import { useState } from "react";
 import { useMenuFilters } from "@/custom-hooks/useMenuFilters";
 import { useSelector } from "react-redux";
-import { bulkUpdateAvailable, bulkUpdateSoldOut } from "./menuSlice";
+import {
+  bulkDeleteItems,
+  bulkUpdateAvailable,
+  bulkUpdateSoldOut,
+} from "./menuSlice";
 import { useDispatch } from "react-redux";
 
 const MenuDashboard = () => {
@@ -78,7 +82,14 @@ const MenuDashboard = () => {
       setMarkedItems([]);
     }
   }
-  console.log(markedItems);
+
+  // Function to handle bulk deletion of items
+  function handleBulkDelete() {
+    if (markedItems.length === 0) return;
+
+    dispatch(bulkDeleteItems(markedItems));
+    setMarkedItems([]);
+  }
 
   return (
     <section className="min-h-screen bg-emerald-100 p-6 text-slate-800">
@@ -99,8 +110,10 @@ const MenuDashboard = () => {
             <MenuItemsToolbar updateSearchParams={updateSearchParams} />
 
             <BulkActionToolbar
+              markedItems={markedItems}
               handleBulkMarkAsSoldOut={handleBulkMarkAsSoldOut}
               handleBulkMarkAsAvailable={handleBulkMarkAsAvailable}
+              handleBulkDelete={handleBulkDelete}
             />
 
             <ItemList
