@@ -1,8 +1,6 @@
-import { useSelector } from "react-redux";
 import MenuItem from "./menuItem/MenuItem";
 
-const ItemList = ({ setEditingItem, editingItem }) => {
-  const menuItems = useSelector((state) => state.menu.menuItems);
+const ItemList = ({ setEditingItem, editingItem, menuItems }) => {
   return (
     <div>
       {menuItems.map((item) => (

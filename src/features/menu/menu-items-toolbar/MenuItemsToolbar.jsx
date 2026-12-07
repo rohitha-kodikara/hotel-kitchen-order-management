@@ -1,9 +1,10 @@
-import { menuCategories } from "../../data/data";
+import { menuCategories } from "../../../data/data";
 
-const MenuItemsToolbar = () => {
+const MenuItemsToolbar = ({ updateSearchParams }) => {
   return (
     <div className="mb-4 flex flex-wrap items-center gap-3">
       <input
+        onChange={(e) => updateSearchParams("search", e.target.value)}
         type="text"
         placeholder="Search items..."
         className="min-w-48 flex-1 rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 hover:border-emerald-400 transition-colors"
