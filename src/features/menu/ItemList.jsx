@@ -1,3 +1,4 @@
+import { useState } from "react";
 import MenuItem from "./menuItem/MenuItem";
 
 const ItemList = ({
@@ -14,10 +15,12 @@ const ItemList = ({
           No items found.
         </p>
       ) : (
-        menuItems.map((item) => (
+        menuItems.map((item, index) => (
           <MenuItem
             key={item.id}
             item={item}
+            isFirst={index === 0}
+            isLast={index === menuItems.length - 1}
             setEditingItem={setEditingItem}
             editingItem={editingItem}
             markedItems={markedItems}

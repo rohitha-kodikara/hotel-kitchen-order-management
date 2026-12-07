@@ -63,6 +63,31 @@ const menuSlice = createSlice({
         (item) => !idsToDelete.includes(item.id),
       );
     },
+
+    moveItemUp(state, action) {
+      const index = state.menuItems.findIndex(
+        (item) => item.id === action.payload,
+      );
+      if (index > 0) {
+        /* Swap the current item with the one above it */
+        [state.menuItems[index - 1], state.menuItems[index]] = [
+          state.menuItems[index],
+          state.menuItems[index - 1],
+        ];
+      }
+    },
+    moveItemDown(state, action) {
+      const index = state.menuItems.findIndex(
+        (item) => item.id === action.payload,
+      );
+      if (index !== -1 && index < state.menuItems.length - 1) {
+        /* Swap the current item with the one below it */
+        [state.menuItems[index + 1], state.menuItems[index]] = [
+          state.menuItems[index],
+          state.menuItems[index + 1],
+        ];
+      }
+    },
   },
 });
 
@@ -74,5 +99,7 @@ export const {
   bulkUpdateSoldOut,
   bulkUpdateAvailable,
   bulkDeleteItems,
+  moveItemUp,
+  moveItemDown,
 } = menuSlice.actions;
 export default menuSlice.reducer;

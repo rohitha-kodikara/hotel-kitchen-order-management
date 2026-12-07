@@ -1,9 +1,10 @@
 import { MoveDown, MoveUp } from "lucide-react";
 import { useDispatch } from "react-redux";
 import DeleteMenuItem from "./DeleteMenuItem";
-import { deleteMenuItem } from "../menuSlice";
+import { deleteMenuItem, moveItemDown, moveItemUp } from "../menuSlice";
 import { useState } from "react";
 import { updatePriceChange } from "../menuSlice";
+import { useSelector } from "react-redux";
 
 const MenuItem = ({
   item,
@@ -11,10 +12,17 @@ const MenuItem = ({
   editingItem,
   markedItems,
   handleSelectItemsForSoldOut,
+  isFirst,
+  isLast,
 }) => {
   // State to manage direct price change input
   const [directPriceChange, setDirectPriceChange] = useState(
     Number(item.price).toFixed(2),
+  );
+
+  const menuItemPrice = useSelector(
+    (state) =>
+      state.menu.menuItems.find((menuItem) => menuItem.id === item.id)?.price,
   );
 
   const dispatch = useDispatch();
@@ -62,7 +70,11 @@ const MenuItem = ({
       </div>
       <input
         type="number"
-        value={directPriceChange}
+        value={
+          directPriceChange !== null
+            ? directPriceChange
+            : Number(menuItemPrice).toFixed(2)
+        }
         onChange={(e) => setDirectPriceChange(e.target.value)}
         onBlur={handlePriceChange}
         onKeyDown={(e) => {
@@ -80,10 +92,18 @@ const MenuItem = ({
         {item.available ? "Available" : "Sold out"}
       </button>
       <div className="flex gap-1">
-        <button className="h-7 w-7 rounded-md border border-emerald-300 bg-emerald-200 text-slate-700 hover:bg-emerald-300">
+        <button
+          onClick={() => dispatch(moveItemUp(item.id))}
+          disabled={isFirst}
+          className="h-7 w-7 rounded-md border border-emerald-300 bg-emerald-200 text-slate-700 hover:bg-emerald-300"
+        >
           <MoveUp className="p-1" />
         </button>
-        <button className="h-7 w-7 rounded-md border border-emerald-300 bg-emerald-200 text-slate-700 hover:bg-emerald-300">
+        <button
+          onClick={() => dispatch(moveItemDown(item.id))}
+          disabled={isLast}
+          className="h-7 w-7 rounded-md border border-emerald-300 bg-emerald-200 text-slate-700 hover:bg-emerald-300"
+        >
           <MoveDown className="p-1" />
         </button>
       </div>
