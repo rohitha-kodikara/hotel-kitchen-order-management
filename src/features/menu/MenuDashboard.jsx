@@ -30,7 +30,10 @@ const MenuDashboard = () => {
 
             <BulkActionToolbar />
 
-            <ItemList setEditingItem={setEditingItem} />
+            <ItemList
+              setEditingItem={setEditingItem}
+              editingItem={editingItem}
+            />
           </div>
         </div>
       </div>

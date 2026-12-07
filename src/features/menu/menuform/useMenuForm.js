@@ -25,6 +25,7 @@ export function useMenuForm(editingItem, setEditingItem) {
   function resetForm() {
     setFormData(INITIAL_FORM_DATA);
     setErrors({});
+    setEditingItem(null);
   }
 
   function handleSubmit(e) {

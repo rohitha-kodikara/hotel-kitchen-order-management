@@ -1,5 +1,6 @@
 import { menuCategories } from "../../../data/data";
 import { useMenuForm } from "./useMenuForm";
+
 const MenuItemForm = ({ editingItem, setEditingItem }) => {
   const { formData, errors, handleChange, handleSubmit, handleCancel } =
     useMenuForm(editingItem, setEditingItem);
@@ -7,9 +8,11 @@ const MenuItemForm = ({ editingItem, setEditingItem }) => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="h-fit rounded-2xl bg-white p-5 shadow-lg shadow-emerald-200/50 ring-1 ring-emerald-200/50"
+      className={`h-fit rounded-2xl ${editingItem ? "bg-amber-100" : "bg-white"} border-2 p-5 shadow-lg shadow-emerald-200/50 ring-1 ring-emerald-200/50`}
     >
-      <h2 className="mb-4 text-lg font-bold">Add new item</h2>
+      <h2 className="mb-4 text-lg font-bold">
+        {editingItem ? "Edit Item" : "Add New Item"}
+      </h2>
 
       <label className="mb-1 block text-sm font-medium text-slate-600">
         Item name
@@ -96,14 +99,14 @@ const MenuItemForm = ({ editingItem, setEditingItem }) => {
         type="submit"
         className="w-full rounded-xl bg-emerald-500 py-2.5 text-sm font-bold text-white hover:bg-emerald-600"
       >
-        Add to menu
+        {editingItem ? "Update item" : "Add item"}
       </button>
       <button
         onClick={handleCancel}
         type="button"
-        className="mt-2 w-full rounded-xl border border-emerald-200 py-2.5 text-sm font-semibold text-slate-600 hover:bg-emerald-50"
+        className="bg-white mt-2 w-full rounded-xl border border-emerald-200 py-2.5 text-sm font-semibold text-slate-600 hover:bg-emerald-50"
       >
-        Cancel edit
+        {editingItem ? "Cancel edit" : "Reset form"}
       </button>
     </form>
   );

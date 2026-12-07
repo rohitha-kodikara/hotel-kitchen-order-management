@@ -1,15 +1,22 @@
 import { MoveDown, MoveUp } from "lucide-react";
 import { useDispatch } from "react-redux";
+import DeleteMenuItem from "./DeleteMenuItem";
+import { deleteMenuItem } from "../menuSlice";
 
-const MenuItem = ({ item, setEditingItem }) => {
+const MenuItem = ({ item, setEditingItem, editingItem }) => {
   const dispatch = useDispatch();
-
   function handleEdit() {
     setEditingItem(item);
   }
 
+  function handleDelete(id) {
+    dispatch(deleteMenuItem(id));
+  }
+
   return (
-    <div className="flex items-center gap-3 py-3">
+    <div
+      className={`flex items-center gap-3 border-b border-emerald-200 py-3  ${editingItem?.id === item.id ? "bg-amber-100" : ""}   px-2`}
+    >
       <input type="checkbox" className="h-4 w-4 accent-emerald-500" />
       <span className="text-2xl">{item.emoji}</span>
       <div className="flex-1">
@@ -46,9 +53,7 @@ const MenuItem = ({ item, setEditingItem }) => {
       >
         Edit
       </button>
-      <button className="rounded-md border border-red-200 bg-red-50 px-2 py-1 text-sm font-medium text-red-600 hover:bg-red-100">
-        Delete
-      </button>
+      <DeleteMenuItem onClick={() => handleDelete(item.id)} />
     </div>
   );
 };

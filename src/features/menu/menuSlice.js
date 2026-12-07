@@ -25,8 +25,14 @@ const menuSlice = createSlice({
         Object.assign(item, updatedData);
       }
     },
+    //delete Menu Item
+    deleteMenuItem: (state, action) => {
+      const id = action.payload;
+      state.menuItems = state.menuItems.filter((item) => item.id !== id);
+    },
   },
 });
 
-export const { addMenuItem, updateMenuItem } = menuSlice.actions;
+export const { addMenuItem, updateMenuItem, deleteMenuItem } =
+  menuSlice.actions;
 export default menuSlice.reducer;
