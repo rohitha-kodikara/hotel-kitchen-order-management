@@ -1,6 +1,12 @@
 import MenuItem from "./menuItem/MenuItem";
 
-const ItemList = ({ setEditingItem, editingItem, menuItems }) => {
+const ItemList = ({
+  setEditingItem,
+  editingItem,
+  menuItems,
+  markedItems,
+  handleSelectItemsForSoldOut,
+}) => {
   return (
     <div>
       {menuItems.length === 0 ? (
@@ -14,6 +20,8 @@ const ItemList = ({ setEditingItem, editingItem, menuItems }) => {
             item={item}
             setEditingItem={setEditingItem}
             editingItem={editingItem}
+            markedItems={markedItems}
+            handleSelectItemsForSoldOut={handleSelectItemsForSoldOut}
           />
         ))
       )}

@@ -38,6 +38,24 @@ const menuSlice = createSlice({
         item.price = newPrice;
       }
     },
+    //bulk update from available to sold out
+    bulkUpdateSoldOut: (state, action) => {
+      const idsToUpdate = action.payload;
+      state.menuItems.forEach((item) => {
+        if (idsToUpdate.includes(item.id)) {
+          item.available = false;
+        }
+      });
+    },
+    //bulk update from sold out to available
+    bulkUpdateAvailable: (state, action) => {
+      const idsToUpdate = action.payload;
+      state.menuItems.forEach((item) => {
+        if (idsToUpdate.includes(item.id)) {
+          item.available = true;
+        }
+      });
+    },
   },
 });
 
@@ -46,5 +64,7 @@ export const {
   updateMenuItem,
   deleteMenuItem,
   updatePriceChange,
+  bulkUpdateSoldOut,
+  bulkUpdateAvailable,
 } = menuSlice.actions;
 export default menuSlice.reducer;

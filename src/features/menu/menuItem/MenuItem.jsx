@@ -5,7 +5,14 @@ import { deleteMenuItem } from "../menuSlice";
 import { useState } from "react";
 import { updatePriceChange } from "../menuSlice";
 
-const MenuItem = ({ item, setEditingItem, editingItem }) => {
+const MenuItem = ({
+  item,
+  setEditingItem,
+  editingItem,
+  markedItems,
+  handleSelectItemsForSoldOut,
+}) => {
+  // State to manage direct price change input
   const [directPriceChange, setDirectPriceChange] = useState(
     Number(item.price).toFixed(2),
   );
@@ -19,6 +26,7 @@ const MenuItem = ({ item, setEditingItem, editingItem }) => {
     dispatch(deleteMenuItem(id));
   }
 
+  //direct price change handler
   function handlePriceChange() {
     const value = directPriceChange.trim();
     const newPrice = Number(value);
@@ -37,7 +45,14 @@ const MenuItem = ({ item, setEditingItem, editingItem }) => {
     <div
       className={`flex items-center gap-3 border-b border-emerald-200 py-3  ${editingItem?.id === item.id ? "bg-amber-100" : ""}   px-2`}
     >
-      <input type="checkbox" className="h-4 w-4 accent-emerald-500" />
+      <input
+        checked={markedItems.includes(item.id)}
+        onChange={(event) =>
+          handleSelectItemsForSoldOut(item.id, event.target.checked)
+        }
+        type="checkbox"
+        className="h-4 w-4 accent-emerald-500"
+      />
       <span className="text-2xl">{item.emoji}</span>
       <div className="flex-1">
         <p className="font-semibold">{item.itemName}</p>
