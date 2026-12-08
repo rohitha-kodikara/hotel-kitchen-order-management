@@ -1,19 +1,20 @@
 import React from "react";
 
-const CategoryChip = ({ cat }) => {
+const CategoryChip = ({ label, value, selected, updateSearchParams }) => {
   return (
     <button
-      key={cat.id}
+      onClick={() => updateSearchParams("category", value)}
+      key={value}
       className={`
                       flex-shrink-0 px-4 py-2 text-sm font-medium rounded-full transition-all
                       ${
-                        cat.active
+                        selected
                           ? "bg-neutral-900 text-white shadow-sm"
                           : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200 border border-neutral-200"
                       }
                     `}
     >
-      {cat.label}
+      {label}
     </button>
   );
 };

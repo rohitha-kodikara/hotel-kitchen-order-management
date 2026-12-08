@@ -3,23 +3,24 @@ import MenuItem from "./menuItem/MenuItem";
 const ItemList = ({
   setEditingItem,
   editingItem,
-  menuItems,
+
+  filteredItems,
   markedItems,
   handleSelectItemsForSoldOut,
 }) => {
   return (
     <div>
-      {menuItems.length === 0 ? (
+      {filteredItems.length === 0 ? (
         <p className="text-center text-slate-500 py-8 border rounded-2xl">
           No items found.
         </p>
       ) : (
-        menuItems.map((item, index) => (
+        filteredItems.map((item, index) => (
           <MenuItem
             key={item.id}
             item={item}
             isFirst={index === 0}
-            isLast={index === menuItems.length - 1}
+            isLast={index === filteredItems.length - 1}
             setEditingItem={setEditingItem}
             editingItem={editingItem}
             markedItems={markedItems}

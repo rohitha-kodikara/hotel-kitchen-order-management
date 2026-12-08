@@ -1,45 +1,30 @@
 import TablePicker from "./TablePicker";
-import OrderHeader from "./Header";
+
 import OrderMenu from "./order-menu/OrderMenu";
 import TableOrderCard from "./table-order/TableOrderCard";
-import { useSearchParams } from "react-router-dom";
-import { menuItems } from "../../data/data";
+import { useMenuFilters } from "../../custom-hooks/useMenuFilters";
+import Header from "./Header";
 
 const OrderDashboard = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const { updateSearchParams, filteredItems, menuCategory } = useMenuFilters();
 
-  const searchMenuItem = searchParams.get("itemSearch");
-
-  function updateSearchParams(key, value) {
-    const params = new URLSearchParams(searchParams);
-
-    if (value === null || value === "") {
-      params.delete(key);
-    } else {
-      params.set(key, value);
-    }
-
-    setSearchParams(params);
-  }
-
-  const filteredMenuItems = searchMenuItem
-    ? menuItems.filter((item) =>
-        item.itemName.toLowerCase().includes(searchMenuItem.toLowerCase()),
-      )
-    : menuItems;
-
+  console.log();
   return (
     <section className="min-h-screen bg-yellow-100 text-amber-950">
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 lg:grid-cols-[1fr_380px] lg:px-6 lg:py-8">
         {/* Left: tables + menu */}
         <div className="space-y-5">
           {/* Header card: title + search */}
-          <OrderHeader updateSearchParams={updateSearchParams} />
+          <Header updateSearchParams={updateSearchParams} />
           {/* Table picker card */}
           <TablePicker />
 
           {/* Category chips + Menu grid merged card */}
-          <OrderMenu filteredMenuItems={filteredMenuItems} />
+          <OrderMenu
+            filteredMenuItems={filteredItems}
+            updateSearchParams={updateSearchParams}
+            menuCategory={menuCategory}
+          />
         </div>
 
         {/* Right: current order - contained card */}

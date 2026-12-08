@@ -1,4 +1,6 @@
+// import { useSelector } from "react-redux";
 import { useSelector } from "react-redux";
+// import { menuItems } from "../data/data";
 import { useSearchParams } from "react-router-dom";
 
 export function useMenuFilters() {
@@ -32,7 +34,7 @@ export function useMenuFilters() {
     setSearchParams(params);
   }
 
-  const fileteredItems = menuItems.filter((item) => {
+  const filteredItems = menuItems.filter((item) => {
     const matchedSearch = item.itemName
       .toLowerCase()
       .includes(searchQuery.toLowerCase());
@@ -45,6 +47,7 @@ export function useMenuFilters() {
 
   return {
     updateSearchParams,
-    fileteredItems,
+    filteredItems,
+    menuCategory,
   };
 }

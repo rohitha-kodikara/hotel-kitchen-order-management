@@ -12,7 +12,7 @@ const MenuDashboard = () => {
   //adding a edit mode state to re-use the MenuItemForm for editing purpose.
   const [editingItem, setEditingItem] = useState(null);
 
-  const { updateSearchParams, fileteredItems } = useMenuFilters();
+  const { updateSearchParams, filteredItems } = useMenuFilters();
 
   const {
     handleSelectItemsForSoldOut,
@@ -50,7 +50,7 @@ const MenuDashboard = () => {
             <ItemList
               setEditingItem={setEditingItem}
               editingItem={editingItem}
-              menuItems={fileteredItems}
+              filteredItems={filteredItems}
               markedItems={markedItems}
               handleSelectItemsForSoldOut={handleSelectItemsForSoldOut}
             />
