@@ -1,4 +1,3 @@
-import { useState } from "react";
 import MenuItem from "./menuItem/MenuItem";
 
 const ItemList = ({

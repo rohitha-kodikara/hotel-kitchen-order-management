@@ -1,7 +1,7 @@
 const MenuItem = ({ item }) => {
   return (
     <button
-      key={item.name}
+      key={item.id}
       disabled={!item.available}
       className={`
                     relative group p-4 text-left rounded-lg transition-all
@@ -15,7 +15,7 @@ const MenuItem = ({ item }) => {
       <div className="mb-3 flex h-20 items-center justify-center rounded-lg bg-neutral-100 text-3xl">
         {item.emoji}
       </div>
-      <p className="font-medium text-neutral-900">{item.name}</p>
+      <p className="font-medium text-neutral-900">{item.itemName}</p>
       <p className="text-xs text-neutral-500 mt-0.5">{item.category}</p>
       <p className="mt-2 font-semibold text-neutral-900">
         Rs. {item.price.toLocaleString()}

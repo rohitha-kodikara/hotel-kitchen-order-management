@@ -1,6 +1,6 @@
 import React from "react";
 
-const Header = () => {
+const Header = ({ updateSearchParams }) => {
   return (
     <div className="rounded-xl bg-white border border-neutral-300 shadow-sm p-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -27,6 +27,7 @@ const Header = () => {
             />
           </svg>
           <input
+            onChange={(e) => updateSearchParams("itemSearch", e.target.value)}
             type="text"
             placeholder="Search menu..."
             className="w-full rounded-lg border border-neutral-300 bg-white px-10 py-2.5 text-sm placeholder-neutral-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition hover:border-neutral-400"
