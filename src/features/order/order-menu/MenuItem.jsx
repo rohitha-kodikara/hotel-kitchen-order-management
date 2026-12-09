@@ -1,6 +1,15 @@
-const MenuItem = ({ item }) => {
+const MenuItem = ({ item, currentTable, handleAddItem }) => {
+  function displayEmptyTableMessage() {
+    if (!currentTable) {
+      alert("Please select a table before adding items to the order.");
+    } else {
+      handleAddItem(item);
+    }
+  }
+
   return (
     <button
+      onClick={displayEmptyTableMessage}
       key={item.id}
       disabled={!item.available}
       className={`

@@ -1,25 +1,68 @@
 import { createSlice } from "@reduxjs/toolkit";
+import { createSelector } from "@reduxjs/toolkit";
 
 const initialState = {
   tableOrders: [],
   takeawayOrders: [],
-  category: "all",
+  nextOrderNumber: 1000,
 };
 
 const orderSlice = createSlice({
   name: "order",
   initialState,
   reducers: {
-    placeOrder: (state, action) => {
-      const { orderType, orderDetails } = action.payload;
-      if (orderType === "table") {
-        state.tableOrders.push(orderDetails);
-      } else if (orderType === "takeaway") {
-        state.takeawayOrders.push(orderDetails);
-      }
+    createTable: (state, action) => {
+      const id = `#${state.nextOrderNumber}`;
+      state.nextOrderNumber += 1;
+
+      state.tableOrders.push({
+        ...action.payload,
+        id,
+        tableId: action.payload.id,
+        orderItems: [],
+        createdAt: new Date().toISOString(),
+        orderCalculations: {},
+      });
+    },
+    createTakeaway: (state, action) => {
+      const id = `#${state.nextOrderNumber}`;
+      state.nextOrderNumber += 1;
+
+      state.takeawayOrders.push({
+        ...action.payload,
+        id,
+        tableId: action.payload.id,
+        orderItems: [],
+        createdAt: new Date().toISOString(),
+        orderCalculations: {},
+      });
+    },
+    //add an order items to the current table or takeaway order
+    addItemToTable: (state, action) => {
+      const { tableId, itemId } = action.payload;
+
+      const order =
+        state.tableOrders.find((order) => order.tableId === tableId) ??
+        state.takeawayOrders.find((order) => order.tableId === tableId);
+
+      if (!order) return;
+
+      order.orderItems.push(itemId);
     },
   },
 });
 
-export const { placeOrder } = orderSlice.actions;
+//selectors
+const selectTableOrders = (state) => state.order.tableOrders;
+const selectTakeawayOrders = (state) => state.order.takeawayOrders;
+
+//memoizing to avoid unnecessary re-renders when the state
+// changes
+export const selectExistingTables = createSelector(
+  [selectTableOrders, selectTakeawayOrders],
+  (tableOrders, takeawayOrders) => [...tableOrders, ...takeawayOrders],
+);
+
+export const { createTable, createTakeaway, addItemToTable } =
+  orderSlice.actions;
 export default orderSlice.reducer;

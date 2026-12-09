@@ -1,6 +1,9 @@
 import { discountOptions } from "../../../data/data";
 
-const TableDiscount = () => {
+const TableDiscount = ({ orderCalculations }) => {
+  if (!orderCalculations || Object.keys(orderCalculations).length === 0) {
+    return null;
+  }
   return (
     <div className="border-t border-neutral-200 px-5 py-4 bg-neutral-50">
       <div className="flex items-center gap-3">

@@ -4,11 +4,39 @@ import OrderMenu from "./order-menu/OrderMenu";
 import TableOrderCard from "./table-order/TableOrderCard";
 import { useMenuFilters } from "../../custom-hooks/useMenuFilters";
 import Header from "./Header";
+import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { addItemToTable, selectExistingTables } from "./orderSlice";
 
 const OrderDashboard = () => {
+  //getting the current table/takeaway data.
+  const [currentTable, setCurrentTable] = useState(null);
+  //used this hook to use same logic for filtering search and category filter.
   const { updateSearchParams, filteredItems, menuCategory } = useMenuFilters();
 
-  console.log();
+  //get the added items from the currentTable to avoid duplicate item inserts
+  const itemsInCurrentTable = useSelector(selectExistingTables).find(
+    (order) => order.tableId === currentTable?.id,
+  )?.orderItems;
+
+  const dispatch = useDispatch();
+
+  // console.log(itemsInCurrentTable);
+  //get the related table to check whether the added items
+  // are already present in the order or not.
+  // If not, then add the item to the order.
+
+  //add items to the Table order
+  function handleAddItem(item) {
+    if (!itemsInCurrentTable.includes(item.id)) {
+      // Add the item to the current table
+      //dispatch action to add item to the current table
+      dispatch(addItemToTable({ tableId: currentTable.id, itemId: item.id }));
+    } else {
+      alert("Item already added to the order.");
+    }
+  }
+
   return (
     <section className="min-h-screen bg-yellow-100 text-amber-950">
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 lg:grid-cols-[1fr_380px] lg:px-6 lg:py-8">
@@ -17,18 +45,23 @@ const OrderDashboard = () => {
           {/* Header card: title + search */}
           <Header updateSearchParams={updateSearchParams} />
           {/* Table picker card */}
-          <TablePicker />
+          <TablePicker
+            setCurrentTable={setCurrentTable}
+            currentTable={currentTable}
+          />
 
           {/* Category chips + Menu grid merged card */}
           <OrderMenu
             filteredMenuItems={filteredItems}
             updateSearchParams={updateSearchParams}
             menuCategory={menuCategory}
+            currentTable={currentTable}
+            handleAddItem={handleAddItem}
           />
         </div>
 
         {/* Right: current order - contained card */}
-        <TableOrderCard />
+        <TableOrderCard currentTable={currentTable} />
       </div>
     </section>
   );

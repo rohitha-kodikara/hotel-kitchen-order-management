@@ -1,7 +1,8 @@
 // import { useSelector } from "react-redux";
-import { useSelector } from "react-redux";
 // import { menuItems } from "../data/data";
+import { useSelector } from "react-redux";
 import { useSearchParams } from "react-router-dom";
+// import { menuItems } from "../data/data";
 
 export function useMenuFilters() {
   //adding useSearchParams for filtering purpose.

@@ -3,24 +3,36 @@ import TableItemsList from "./TableItemsList";
 import TableDiscount from "./TableDiscount";
 import TableCalculations from "./TableCalculations";
 import TableActions from "./TableActions";
+import { useSelector } from "react-redux";
+import { selectExistingTables } from "../orderSlice";
 
-const TableOrderCard = () => {
+const TableOrderCard = ({ currentTable }) => {
+  const orderData = useSelector(selectExistingTables);
+  const selectedOrder = orderData.find(
+    (order) => order.tableId === currentTable?.id,
+  );
+
+  //destructuring the selected order to get the id, orderItems and orderCalculations
+  const { id, orderItems = [], orderCalculations = {} } = selectedOrder ?? {};
+
   return (
     <aside className="h-fit lg:sticky lg:top-6">
-      <div className="rounded-xl bg-white border border-neutral-300 shadow-sm overflow-hidden">
-        {/* Order header */}
-        <TableHeader />
-        {/* Order items */}
-        <TableItemsList />
-
-        {/* Discount */}
-        <TableDiscount />
-
-        {/* Totals */}
-        <TableCalculations />
-
-        {/* Action buttons */}
-        <TableActions />
+      <div className="overflow-hidden rounded-xl border border-neutral-300 bg-white shadow-sm">
+        {!currentTable ? (
+          <div className="px-5 py-25 text-center text-neutral-500">
+            <p className="text-md font-medium">
+              Select a Table and make a Order
+            </p>
+          </div>
+        ) : (
+          <>
+            <TableHeader currentTable={currentTable} id={id} />
+            <TableItemsList orderItems={orderItems} />
+            <TableDiscount orderCalculations={orderCalculations} />
+            <TableCalculations orderCalculations={orderCalculations} />
+            <TableActions />
+          </>
+        )}
       </div>
     </aside>
   );
