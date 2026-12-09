@@ -1,7 +1,7 @@
 // import { tableOrderItems } from "../../../data/data";
 import TableItem from "./TableItem";
 
-const TableItemsList = ({ orderItems }) => {
+const TableItemsList = ({ orderItems, onQuantityChange }) => {
   console.log(orderItems);
   if (orderItems.length === 0) {
     return (
@@ -12,8 +12,14 @@ const TableItemsList = ({ orderItems }) => {
   }
   return (
     <div className="divide-y divide-neutral-200">
-      {orderItems.map((itemId, item) => (
-        <TableItem key={itemId} itemId={itemId} />
+      {orderItems.map((orderItem) => (
+        <TableItem
+          key={orderItem.itemId}
+          itemId={orderItem.itemId}
+          quantity={orderItem.quantity}
+          note={orderItem.note}
+          onQuantityChange={onQuantityChange}
+        />
       ))}
     </div>
   );

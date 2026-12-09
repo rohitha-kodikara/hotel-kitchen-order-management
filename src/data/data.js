@@ -62,7 +62,7 @@ const menuItems = [
     id: "8fR2kQm7xL9vP3aT6dWc",
     itemName: "Flat white",
     prepTime: 4,
-    price: 650,
+    price: 250,
   },
   {
     available: true,
@@ -80,7 +80,7 @@ const menuItems = [
     id: "p6Yw3Bv9Hk2Dq8mA5rJc",
     itemName: "Ceylon black tea",
     prepTime: 3,
-    price: 400,
+    price: 740,
   },
   {
     available: true,
@@ -98,7 +98,7 @@ const menuItems = [
     id: "v9Kc5Rz2Wm7P1aQ8dN4x",
     itemName: "Iced latte",
     prepTime: 5,
-    price: 750,
+    price: 810,
   },
   {
     available: false,
@@ -107,7 +107,7 @@ const menuItems = [
     id: "M3dH7qB1xT9aC4wP6nR2",
     itemName: "Chocolate cake",
     prepTime: 1,
-    price: 820,
+    price: 520,
   },
   {
     available: true,

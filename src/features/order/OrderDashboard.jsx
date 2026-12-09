@@ -26,15 +26,18 @@ const OrderDashboard = () => {
   // are already present in the order or not.
   // If not, then add the item to the order.
 
-  //add items to the Table order
   function handleAddItem(item) {
-    if (!itemsInCurrentTable.includes(item.id)) {
-      // Add the item to the current table
-      //dispatch action to add item to the current table
-      dispatch(addItemToTable({ tableId: currentTable.id, itemId: item.id }));
-    } else {
+    //check if the item is already added to the current table's order
+    const alreadyAdded = itemsInCurrentTable.some(
+      (orderItem) => orderItem.itemId === item.id,
+    );
+
+    if (alreadyAdded) {
       alert("Item already added to the order.");
+      return;
     }
+
+    dispatch(addItemToTable({ tableId: currentTable.id, itemId: item.id }));
   }
 
   return (

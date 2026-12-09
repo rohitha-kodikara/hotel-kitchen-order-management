@@ -4,7 +4,8 @@ import TableDiscount from "./TableDiscount";
 import TableCalculations from "./TableCalculations";
 import TableActions from "./TableActions";
 import { useSelector } from "react-redux";
-import { selectExistingTables } from "../orderSlice";
+import { selectExistingTables, updateItemQuantity } from "../orderSlice";
+import { useDispatch } from "react-redux";
 
 const TableOrderCard = ({ currentTable }) => {
   const orderData = useSelector(selectExistingTables);
@@ -14,6 +15,17 @@ const TableOrderCard = ({ currentTable }) => {
 
   //destructuring the selected order to get the id, orderItems and orderCalculations
   const { id, orderItems = [], orderCalculations = {} } = selectedOrder ?? {};
+
+  const dispatch = useDispatch();
+  function handleQuantityChange(itemId, delta) {
+    dispatch(
+      updateItemQuantity({
+        tableId: currentTable.id,
+        itemId,
+        delta,
+      }),
+    );
+  }
 
   return (
     <aside className="h-fit lg:sticky lg:top-6">
@@ -27,7 +39,11 @@ const TableOrderCard = ({ currentTable }) => {
         ) : (
           <>
             <TableHeader currentTable={currentTable} id={id} />
-            <TableItemsList orderItems={orderItems} />
+            <TableItemsList
+              orderItems={orderItems}
+              onQuantityChange={handleQuantityChange}
+              quantity={orderItems.quantity}
+            />
             <TableDiscount orderCalculations={orderCalculations} />
             <TableCalculations orderCalculations={orderCalculations} />
             <TableActions />

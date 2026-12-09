@@ -40,14 +40,34 @@ const orderSlice = createSlice({
     //add an order items to the current table or takeaway order
     addItemToTable: (state, action) => {
       const { tableId, itemId } = action.payload;
-
       const order =
         state.tableOrders.find((order) => order.tableId === tableId) ??
         state.takeawayOrders.find((order) => order.tableId === tableId);
 
       if (!order) return;
 
-      order.orderItems.push(itemId);
+      order.orderItems.push({ itemId, quantity: 1, note: "" });
+    },
+    //update the quantity of an order item
+    updateItemQuantity: (state, action) => {
+      const { tableId, itemId, delta } = action.payload;
+
+      //find the order for the given tableId in either tableOrders or takeawayOrders
+      const order =
+        state.tableOrders.find((order) => order.tableId === tableId) ??
+        state.takeawayOrders.find((order) => order.tableId === tableId);
+
+      //find the order item for the given itemId in the order's orderItems array
+      const orderItem = order?.orderItems.find(
+        (item) => item.itemId === itemId,
+      );
+
+      if (!orderItem) return;
+
+      orderItem.quantity = Math.min(
+        10,
+        Math.max(1, orderItem.quantity + delta),
+      );
     },
   },
 });
@@ -63,6 +83,10 @@ export const selectExistingTables = createSelector(
   (tableOrders, takeawayOrders) => [...tableOrders, ...takeawayOrders],
 );
 
-export const { createTable, createTakeaway, addItemToTable } =
-  orderSlice.actions;
+export const {
+  createTable,
+  createTakeaway,
+  addItemToTable,
+  updateItemQuantity,
+} = orderSlice.actions;
 export default orderSlice.reducer;
