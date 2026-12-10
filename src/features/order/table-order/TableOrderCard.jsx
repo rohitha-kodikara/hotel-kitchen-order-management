@@ -8,6 +8,7 @@ import {
   selectExistingTables,
   updateItemNote,
   updateItemQuantity,
+  removeItemFromTable,
 } from "../orderSlice";
 import { useDispatch } from "react-redux";
 
@@ -41,6 +42,15 @@ const TableOrderCard = ({ currentTable }) => {
     );
   }
 
+  function handleRemoveItem(itemId) {
+    dispatch(
+      removeItemFromTable({
+        tableId: currentTable.id,
+        itemId,
+      }),
+    );
+  }
+
   return (
     <aside className="h-fit lg:sticky lg:top-6">
       <div className="overflow-hidden rounded-xl border border-neutral-300 bg-white shadow-sm">
@@ -57,6 +67,7 @@ const TableOrderCard = ({ currentTable }) => {
               orderItems={orderItems}
               onQuantityChange={handleQuantityChange}
               onNoteChange={handleNoteChange}
+              onRemoveItem={handleRemoveItem}
               quantity={orderItems.quantity}
             />
             <TableDiscount orderCalculations={orderCalculations} />

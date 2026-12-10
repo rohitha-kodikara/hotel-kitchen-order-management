@@ -1,4 +1,5 @@
 import { menuItems } from "../../../data/data";
+import { Trash } from "lucide-react";
 
 const TableItem = ({
   itemId,
@@ -6,6 +7,7 @@ const TableItem = ({
   onQuantityChange,
   quantity,
   onNoteChange,
+  onRemoveItem,
 }) => {
   //temporary solution
   const item = menuItems.find((menuItem) => menuItem.id === itemId);
@@ -25,8 +27,11 @@ const TableItem = ({
             Rs. {item.price.toLocaleString()} each
           </p>
         </div>
-        <button className="flex-shrink-0 text-sm text-neutral-400 hover:text-red-500 transition font-medium">
-          Remove
+        <button
+          onClick={() => onRemoveItem(itemId)}
+          className="flex-shrink-0 text-sm bg-red-500/80 px-2 py-2 rounded-md text-white hover:text-white hover:bg-red-600 transition font-medium"
+        >
+          <Trash size={18} />
         </button>
       </div>
       <div className="mt-3 flex items-center justify-between">

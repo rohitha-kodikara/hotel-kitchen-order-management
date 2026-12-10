@@ -91,6 +91,22 @@ const orderSlice = createSlice({
       //so therefore we can directly update the note of the order item
       orderItem.note = note;
     },
+    //remove an order item from the current table or takeaway order
+    removeItemFromTable: (state, action) => {
+      const { tableId, itemId } = action.payload;
+
+      //find the order for the given tableId in either tableOrders or takeawayOrders
+      const order =
+        state.tableOrders.find((order) => order.tableId === tableId) ??
+        state.takeawayOrders.find((order) => order.tableId === tableId);
+
+      if (!order) return;
+
+      //remove the order item from the order's orderItems array
+      order.orderItems = order.orderItems.filter(
+        (item) => item.itemId !== itemId,
+      );
+    },
   },
 });
 
@@ -111,5 +127,6 @@ export const {
   addItemToTable,
   updateItemQuantity,
   updateItemNote,
+  removeItemFromTable,
 } = orderSlice.actions;
 export default orderSlice.reducer;
