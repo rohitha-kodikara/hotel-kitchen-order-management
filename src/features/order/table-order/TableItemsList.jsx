@@ -1,7 +1,7 @@
 // import { tableOrderItems } from "../../../data/data";
 import TableItem from "./TableItem";
 
-const TableItemsList = ({ orderItems, onQuantityChange }) => {
+const TableItemsList = ({ orderItems, onQuantityChange, onNoteChange }) => {
   console.log(orderItems);
   if (orderItems.length === 0) {
     return (
@@ -19,6 +19,7 @@ const TableItemsList = ({ orderItems, onQuantityChange }) => {
           quantity={orderItem.quantity}
           note={orderItem.note}
           onQuantityChange={onQuantityChange}
+          onNoteChange={onNoteChange}
         />
       ))}
     </div>

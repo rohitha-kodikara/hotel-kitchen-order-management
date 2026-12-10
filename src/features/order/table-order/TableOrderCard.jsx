@@ -4,7 +4,11 @@ import TableDiscount from "./TableDiscount";
 import TableCalculations from "./TableCalculations";
 import TableActions from "./TableActions";
 import { useSelector } from "react-redux";
-import { selectExistingTables, updateItemQuantity } from "../orderSlice";
+import {
+  selectExistingTables,
+  updateItemNote,
+  updateItemQuantity,
+} from "../orderSlice";
 import { useDispatch } from "react-redux";
 
 const TableOrderCard = ({ currentTable }) => {
@@ -27,6 +31,16 @@ const TableOrderCard = ({ currentTable }) => {
     );
   }
 
+  function handleNoteChange(itemId, note) {
+    dispatch(
+      updateItemNote({
+        tableId: currentTable.id,
+        itemId,
+        note,
+      }),
+    );
+  }
+
   return (
     <aside className="h-fit lg:sticky lg:top-6">
       <div className="overflow-hidden rounded-xl border border-neutral-300 bg-white shadow-sm">
@@ -42,6 +56,7 @@ const TableOrderCard = ({ currentTable }) => {
             <TableItemsList
               orderItems={orderItems}
               onQuantityChange={handleQuantityChange}
+              onNoteChange={handleNoteChange}
               quantity={orderItems.quantity}
             />
             <TableDiscount orderCalculations={orderCalculations} />

@@ -49,6 +49,7 @@ const orderSlice = createSlice({
       order.orderItems.push({ itemId, quantity: 1, note: "" });
     },
     //update the quantity of an order item
+    //delta is the amount that we increase or decrease the quantity
     updateItemQuantity: (state, action) => {
       const { tableId, itemId, delta } = action.payload;
 
@@ -64,10 +65,31 @@ const orderSlice = createSlice({
 
       if (!orderItem) return;
 
+      //redux uses immer under the hood, so we can directly mutate the state
+      //so therefore we can directly update the quantity of the order item
       orderItem.quantity = Math.min(
         10,
         Math.max(1, orderItem.quantity + delta),
       );
+    },
+    updateItemNote: (state, action) => {
+      const { tableId, itemId, note } = action.payload;
+
+      //find the order for the given tableId in either tableOrders or takeawayOrders
+      const order =
+        state.tableOrders.find((order) => order.tableId === tableId) ??
+        state.takeawayOrders.find((order) => order.tableId === tableId);
+
+      //find the order item for the given itemId in the order's orderItems array
+      const orderItem = order?.orderItems.find(
+        (item) => item.itemId === itemId,
+      );
+
+      if (!orderItem) return;
+
+      //redux uses immer under the hood, so we can directly mutate the state
+      //so therefore we can directly update the note of the order item
+      orderItem.note = note;
     },
   },
 });
@@ -88,5 +110,6 @@ export const {
   createTakeaway,
   addItemToTable,
   updateItemQuantity,
+  updateItemNote,
 } = orderSlice.actions;
 export default orderSlice.reducer;

@@ -1,8 +1,12 @@
 import { menuItems } from "../../../data/data";
 
-const TableItem = ({ itemId, note, onQuantityChange, quantity }) => {
-  const MAX_QUANTITY = 10;
-
+const TableItem = ({
+  itemId,
+  note,
+  onQuantityChange,
+  quantity,
+  onNoteChange,
+}) => {
   //temporary solution
   const item = menuItems.find((menuItem) => menuItem.id === itemId);
   //the menuItem data comes from menuSlice according to the itemId
@@ -50,8 +54,9 @@ const TableItem = ({ itemId, note, onQuantityChange, quantity }) => {
       <input
         type="text"
         placeholder="Add a note (e.g. oat milk)"
-        defaultValue={note}
+        value={note}
         className="mt-3 w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm placeholder-neutral-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition hover:border-neutral-400"
+        onChange={(e) => onNoteChange(itemId, e.target.value)}
       />
     </div>
   );
