@@ -9,6 +9,7 @@ import {
   updateItemNote,
   updateItemQuantity,
   removeItemFromTable,
+  clearOrderItems,
 } from "../orderSlice";
 import { useDispatch } from "react-redux";
 
@@ -51,6 +52,10 @@ const TableOrderCard = ({ currentTable }) => {
     );
   }
 
+  function handleClearOrder() {
+    dispatch(clearOrderItems({ tableId: currentTable.id }));
+  }
+
   return (
     <aside className="h-fit lg:sticky lg:top-6">
       <div className="overflow-hidden rounded-xl border border-neutral-300 bg-white shadow-sm">
@@ -72,7 +77,7 @@ const TableOrderCard = ({ currentTable }) => {
             />
             <TableDiscount orderCalculations={orderCalculations} />
             <TableCalculations orderCalculations={orderCalculations} />
-            <TableActions />
+            <TableActions handleClearOrder={handleClearOrder} />
           </>
         )}
       </div>

@@ -107,6 +107,20 @@ const orderSlice = createSlice({
         (item) => item.itemId !== itemId,
       );
     },
+    //clear all order items from the current table or takeaway order
+    clearOrderItems: (state, action) => {
+      const { tableId } = action.payload;
+
+      //find the order for the given tableId in either tableOrders or takeawayOrders
+      const order =
+        state.tableOrders.find((order) => order.tableId === tableId) ??
+        state.takeawayOrders.find((order) => order.tableId === tableId);
+
+      if (!order) return;
+
+      //clear all order items from the order's orderItems array
+      order.orderItems = [];
+    },
   },
 });
 
@@ -128,5 +142,6 @@ export const {
   updateItemQuantity,
   updateItemNote,
   removeItemFromTable,
+  clearOrderItems,
 } = orderSlice.actions;
 export default orderSlice.reducer;
