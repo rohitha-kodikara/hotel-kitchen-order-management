@@ -1,20 +1,33 @@
 // import { tableOrderItems } from "../../../data/data";
 import TableItem from "./TableItem";
+import { Clock4 } from "lucide-react";
 
 const TableItemsList = ({
   orderItems,
   onQuantityChange,
   onNoteChange,
   onRemoveItem,
+  tableOrderStatus,
 }) => {
-  console.log(orderItems);
+  if (tableOrderStatus !== "pending") {
+    return (
+      <div className="flex flex-col items-center justify-center gap-3 py-8 text-center text-neutral-500">
+        <Clock4 size={35} aria-hidden="true" />
+        <p className="text-indigo-700 font-medium">
+          Order is already sent to the kitchen and is being prepared.
+        </p>
+      </div>
+    );
+  }
+
   if (orderItems.length === 0) {
     return (
-      <p className="text-center text-neutral-500 py-4">
-        No items yet. Select an Item from the Menu
+      <p className="py-4 text-center text-neutral-500">
+        No items yet. Select an item from the menu.
       </p>
     );
   }
+
   return (
     <div className="divide-y divide-neutral-200">
       {orderItems.map((orderItem) => (

@@ -10,6 +10,7 @@ import {
   updateItemQuantity,
   removeItemFromTable,
   clearOrderItems,
+  sendOrderToKitchen,
 } from "../orderSlice";
 import { useDispatch } from "react-redux";
 
@@ -18,6 +19,14 @@ const TableOrderCard = ({ currentTable }) => {
   const selectedOrder = orderData.find(
     (order) => order.tableId === currentTable?.id,
   );
+
+  const tableOrderStatus = useSelector((state) => {
+    const order = state.order.tableOrders.find(
+      (order) => order.tableId === currentTable?.id,
+    );
+    return order?.orderStatus;
+  });
+  // console.log(getOrderStatus);
 
   //destructuring the selected order to get the id, orderItems and orderCalculations
   const { id, orderItems = [], orderCalculations = {} } = selectedOrder ?? {};
@@ -56,6 +65,10 @@ const TableOrderCard = ({ currentTable }) => {
     dispatch(clearOrderItems({ tableId: currentTable.id }));
   }
 
+  function handleSendToKitchen() {
+    dispatch(sendOrderToKitchen({ tableId: currentTable.id }));
+  }
+
   return (
     <aside className="h-fit lg:sticky lg:top-6">
       <div className="overflow-hidden rounded-xl border border-neutral-300 bg-white shadow-sm">
@@ -74,10 +87,14 @@ const TableOrderCard = ({ currentTable }) => {
               onNoteChange={handleNoteChange}
               onRemoveItem={handleRemoveItem}
               quantity={orderItems.quantity}
+              tableOrderStatus={tableOrderStatus}
             />
             <TableDiscount orderCalculations={orderCalculations} />
             <TableCalculations orderCalculations={orderCalculations} />
-            <TableActions handleClearOrder={handleClearOrder} />
+            <TableActions
+              handleClearOrder={handleClearOrder}
+              handleSendToKitchen={handleSendToKitchen}
+            />
           </>
         )}
       </div>

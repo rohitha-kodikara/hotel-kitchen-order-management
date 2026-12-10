@@ -22,6 +22,7 @@ const orderSlice = createSlice({
         orderItems: [],
         createdAt: new Date().toISOString(),
         orderCalculations: {},
+        orderStatus: "pending",
       });
     },
     createTakeaway: (state, action) => {
@@ -35,6 +36,7 @@ const orderSlice = createSlice({
         orderItems: [],
         createdAt: new Date().toISOString(),
         orderCalculations: {},
+        orderStatus: "pending",
       });
     },
     //add an order items to the current table or takeaway order
@@ -121,6 +123,20 @@ const orderSlice = createSlice({
       //clear all order items from the order's orderItems array
       order.orderItems = [];
     },
+    //confirm order and send to kitchen
+    sendOrderToKitchen: (state, action) => {
+      const { tableId } = action.payload;
+
+      //find the order for the given tableId in either tableOrders or takeawayOrders
+      const order =
+        state.tableOrders.find((order) => order.tableId === tableId) ??
+        state.takeawayOrders.find((order) => order.tableId === tableId);
+
+      if (!order) return;
+
+      //set the order status to "sent"
+      order.orderStatus = "confirmed";
+    },
   },
 });
 
@@ -143,5 +159,6 @@ export const {
   updateItemNote,
   removeItemFromTable,
   clearOrderItems,
+  sendOrderToKitchen,
 } = orderSlice.actions;
 export default orderSlice.reducer;

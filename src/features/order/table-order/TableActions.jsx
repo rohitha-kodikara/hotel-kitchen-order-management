@@ -1,4 +1,6 @@
-const TableActions = ({ handleClearOrder }) => {
+import OrderConfirmationDialog from "./OrderConfirmationDialog";
+
+const TableActions = ({ handleClearOrder, handleSendToKitchen }) => {
   return (
     <div className="border-t border-neutral-200 px-5 py-5 bg-white">
       <div className="flex gap-3">
@@ -8,9 +10,13 @@ const TableActions = ({ handleClearOrder }) => {
         >
           Clear order
         </button>
-        <button className="flex-[2] rounded-xl bg-neutral-900 py-3 text-sm font-semibold text-white hover:bg-neutral-800 transition shadow-sm hover:shadow-md">
+        {/* <button
+          onClick={handleSendToKitchen}
+          className="flex-[2] rounded-xl bg-neutral-900 py-3 text-sm font-semibold text-white hover:bg-neutral-800 transition shadow-sm hover:shadow-md"
+        >
           Send to kitchen
-        </button>
+        </button> */}
+        <OrderConfirmationDialog onClick={handleSendToKitchen} />
       </div>
     </div>
   );
