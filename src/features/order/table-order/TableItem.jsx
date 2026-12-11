@@ -1,4 +1,6 @@
-import { menuItems } from "../../../data/data";
+//import { menuItems } from "../../../data/data";
+import { useSelector } from "react-redux";
+
 import { Trash } from "lucide-react";
 
 const TableItem = ({
@@ -10,12 +12,12 @@ const TableItem = ({
   onRemoveItem,
 }) => {
   //temporary solution
-  const item = menuItems.find((menuItem) => menuItem.id === itemId);
+  //const item = menuItems.find((menuItem) => menuItem.id === itemId);
   //the menuItem data comes from menuSlice according to the itemId
   //and remaining data like quantity and note comes from the orderSlice according to the itemId.
-  // const item = useSelector((state) =>
-  //   state.menu.menuItems.find((menuItem) => menuItem.id === itemId),
-  // );
+  const item = useSelector((state) =>
+    state.menu.menuItems.find((menuItem) => menuItem.id === itemId),
+  );
   if (!item) return null;
 
   return (

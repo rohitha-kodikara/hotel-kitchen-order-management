@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 
-const OrderConfirmationDialog = ({ onClick }) => {
+const OrderConfirmationDialog = ({ onClick, tableOrderStatus }) => {
   const [open, setOpen] = useState(false);
 
   function handleConfirm() {
@@ -24,6 +24,7 @@ const OrderConfirmationDialog = ({ onClick }) => {
       <AlertDialogTrigger
         render={
           <Button
+            disabled={tableOrderStatus === "preparing"}
             variant="outline"
             className="flex-[2] rounded-xl bg-green-300 py-6 text-sm font-semibold text-black hover:bg-green-600 hover:text-white transition  hover:shadow-md"
           >

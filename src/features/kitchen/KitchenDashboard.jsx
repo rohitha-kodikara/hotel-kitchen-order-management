@@ -10,7 +10,7 @@ const KitchenDashboard = () => {
         {/* Header Card */}
         <Header />
 
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid items-start gap-5 md:grid-cols-3">
           {/* New */}
           <NewOrders />
 

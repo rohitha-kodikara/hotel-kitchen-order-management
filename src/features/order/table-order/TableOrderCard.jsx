@@ -88,6 +88,7 @@ const TableOrderCard = ({ currentTable }) => {
             <TableActions
               handleClearOrder={handleClearOrder}
               handleSendToKitchen={handleSendToKitchen}
+              tableOrderStatus={tableOrderStatus}
             />
           </>
         )}

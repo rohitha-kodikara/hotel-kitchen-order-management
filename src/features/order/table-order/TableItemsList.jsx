@@ -9,12 +9,32 @@ const TableItemsList = ({
   onRemoveItem,
   tableOrderStatus,
 }) => {
-  if (tableOrderStatus !== "pending") {
+  if (tableOrderStatus === "pending") {
     return (
       <div className="flex flex-col items-center justify-center gap-3 py-8 text-center text-neutral-500">
         <Clock4 size={35} aria-hidden="true" />
         <p className="text-indigo-700 font-medium">
           Order has been sent to the kitchen and is being prepared.
+        </p>
+      </div>
+    );
+  }
+  if (tableOrderStatus === "preparing") {
+    return (
+      <div className="flex flex-col items-center justify-center gap-3 py-8 text-center text-neutral-500">
+        <Clock4 size={35} aria-hidden="true" />
+        <p className="text-indigo-700 font-medium">
+          Order is being prepared in the kitchen.
+        </p>
+      </div>
+    );
+  }
+  if (tableOrderStatus === "ready") {
+    return (
+      <div className="flex flex-col items-center justify-center gap-3 py-8 text-center text-neutral-500">
+        <Clock4 size={35} aria-hidden="true" />
+        <p className="text-indigo-700 font-medium">
+          Order is ready for pickup.
         </p>
       </div>
     );

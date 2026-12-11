@@ -1,6 +1,10 @@
 import OrderConfirmationDialog from "./OrderConfirmationDialog";
 
-const TableActions = ({ handleClearOrder, handleSendToKitchen }) => {
+const TableActions = ({
+  handleClearOrder,
+  handleSendToKitchen,
+  tableOrderStatus,
+}) => {
   return (
     <div className="border-t border-neutral-200 px-5 py-5 bg-white">
       <div className="flex gap-3">
@@ -16,7 +20,10 @@ const TableActions = ({ handleClearOrder, handleSendToKitchen }) => {
         >
           Send to kitchen
         </button> */}
-        <OrderConfirmationDialog onClick={handleSendToKitchen} />
+        <OrderConfirmationDialog
+          tableOrderStatus={tableOrderStatus}
+          onClick={handleSendToKitchen}
+        />
       </div>
     </div>
   );

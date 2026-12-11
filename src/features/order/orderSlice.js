@@ -15,12 +15,14 @@ const orderSlice = createSlice({
       const id = `#${state.nextOrderNumber}`;
       state.nextOrderNumber += 1;
 
+      const now = new Date().toISOString();
       state.tableOrders.push({
         ...action.payload,
         id,
         tableId: action.payload.id,
         orderItems: [],
-        createdAt: new Date().toISOString(),
+        createdAt: now,
+        updatedAt: now,
         orderCalculations: {},
         orderStatus: "pending",
       });
@@ -123,7 +125,8 @@ const orderSlice = createSlice({
       //clear all order items from the order's orderItems array
       order.orderItems = [];
     },
-    //confirm order and send to kitchen
+    //1.confirm order and send to kitchen
+    //2.use the same action to backward the order status from preparing to confirmed
     sendOrderToKitchen: (state, action) => {
       const { tableId } = action.payload;
 
@@ -138,10 +141,48 @@ const orderSlice = createSlice({
       order.orderStatus = "confirmed";
       order.updatedAt = new Date().toISOString();
     },
+    //update order status to preparing
+    updateOrderStatusToPreparing: (state, action) => {
+      const { id } = action.payload;
+      const order =
+        state.tableOrders.find((order) => order.id === id) ??
+        state.takeawayOrders.find((order) => order.id === id);
+
+      if (!order) return;
+
+      //set the order status to "preparing"
+      order.orderStatus = "preparing";
+      order.updatedAt = new Date().toISOString();
+    },
+    //update order status to ready
+    updateOrderStatusToReady: (state, action) => {
+      const { id } = action.payload;
+      const order =
+        state.tableOrders.find((order) => order.id === id) ??
+        state.takeawayOrders.find((order) => order.id === id);
+
+      if (!order) return;
+
+      //set the order status to "ready"
+      order.orderStatus = "ready";
+      order.updatedAt = new Date().toISOString();
+    },
+    //update order status to served
+    updateOrderStatusToServed: (state, action) => {
+      const { id } = action.payload;
+      const order =
+        state.tableOrders.find((order) => order.id === id) ??
+        state.takeawayOrders.find((order) => order.id === id);
+      if (!order) return;
+
+      //set the order status to "served"
+      order.orderStatus = "served";
+      order.updatedAt = new Date().toISOString();
+    },
   },
 });
 
-//selectors
+//====================selectors============================
 const selectTableOrders = (state) => state.order.tableOrders;
 const selectTakeawayOrders = (state) => state.order.takeawayOrders;
 
@@ -150,6 +191,46 @@ const selectTakeawayOrders = (state) => state.order.takeawayOrders;
 export const selectExistingTables = createSelector(
   [selectTableOrders, selectTakeawayOrders],
   (tableOrders, takeawayOrders) => [...tableOrders, ...takeawayOrders],
+);
+
+//geting the orders where order status is "confirmed" and "preparing"
+export const selectConfirmedTableOrders = createSelector(
+  [selectTableOrders, selectTakeawayOrders],
+  (tableOrders, takeawayOrders) =>
+    [...tableOrders, ...takeawayOrders].filter(
+      (order) => order.orderStatus === "confirmed",
+    ),
+);
+
+//getting the orders where order status is "preparing"
+export const selectPreparingTableOrders = createSelector(
+  [selectTableOrders, selectTakeawayOrders],
+  (tableOrders, takeawayOrders) =>
+    [...tableOrders, ...takeawayOrders].filter(
+      (order) => order.orderStatus === "preparing",
+    ),
+);
+//getting the orders where order status is "ready"
+export const selectReadyToServeTableOrders = createSelector(
+  [selectTableOrders, selectTakeawayOrders],
+  (tableOrders, takeawayOrders) =>
+    [...tableOrders, ...takeawayOrders].filter(
+      (order) =>
+        order.orderStatus === "ready" || order.orderStatus === "served",
+    ),
+);
+
+//getting data to the kitchen dashboard data with the item names
+const selectMenuItems = (state) => state.menu.menuItems;
+const selectOrder = (_state, order) => order;
+
+export const selectOrderItemsWithMenuDetails = createSelector(
+  [selectMenuItems, selectOrder],
+  (menuItems, order) =>
+    (order?.orderItems ?? []).map((orderItem) => ({
+      ...orderItem,
+      menuItem: menuItems.find((item) => item.id === orderItem.itemId),
+    })),
 );
 
 export const {
@@ -161,5 +242,8 @@ export const {
   removeItemFromTable,
   clearOrderItems,
   sendOrderToKitchen,
+  updateOrderStatusToPreparing,
+  updateOrderStatusToReady,
+  updateOrderStatusToServed,
 } = orderSlice.actions;
 export default orderSlice.reducer;
