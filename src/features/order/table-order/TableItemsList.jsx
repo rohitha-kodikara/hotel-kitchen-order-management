@@ -14,7 +14,7 @@ const TableItemsList = ({
       <div className="flex flex-col items-center justify-center gap-3 py-8 text-center text-neutral-500">
         <Clock4 size={35} aria-hidden="true" />
         <p className="text-indigo-700 font-medium">
-          Order is already sent to the kitchen and is being prepared.
+          Order has been sent to the kitchen and is being prepared.
         </p>
       </div>
     );

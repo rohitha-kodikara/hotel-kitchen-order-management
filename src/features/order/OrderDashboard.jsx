@@ -14,10 +14,9 @@ const OrderDashboard = () => {
   //used this hook to use same logic for filtering search and category filter.
   const { updateSearchParams, filteredItems, menuCategory } = useMenuFilters();
 
-  //get the added items from the currentTable to avoid duplicate item inserts
-  const itemsInCurrentTable = useSelector(selectExistingTables).find(
+  const selectedOrder = useSelector(selectExistingTables).find(
     (order) => order.tableId === currentTable?.id,
-  )?.orderItems;
+  );
 
   const dispatch = useDispatch();
 
@@ -27,8 +26,14 @@ const OrderDashboard = () => {
   // If not, then add the item to the order.
 
   function handleAddItem(item) {
-    //check if the item is already added to the current table's order
-    const alreadyAdded = itemsInCurrentTable.some(
+    if (selectedOrder?.orderStatus === "confirmed") {
+      alert(
+        "This Table/Takeaway order has already been confirmed. You cannot add items to it.",
+      );
+      return;
+    }
+
+    const alreadyAdded = (selectedOrder?.orderItems ?? []).some(
       (orderItem) => orderItem.itemId === item.id,
     );
 

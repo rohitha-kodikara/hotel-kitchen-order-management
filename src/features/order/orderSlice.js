@@ -136,6 +136,7 @@ const orderSlice = createSlice({
 
       //set the order status to "sent"
       order.orderStatus = "confirmed";
+      order.updatedAt = new Date().toISOString();
     },
   },
 });

@@ -20,13 +20,7 @@ const TableOrderCard = ({ currentTable }) => {
     (order) => order.tableId === currentTable?.id,
   );
 
-  const tableOrderStatus = useSelector((state) => {
-    const order = state.order.tableOrders.find(
-      (order) => order.tableId === currentTable?.id,
-    );
-    return order?.orderStatus;
-  });
-  // console.log(getOrderStatus);
+  const tableOrderStatus = selectedOrder?.orderStatus;
 
   //destructuring the selected order to get the id, orderItems and orderCalculations
   const { id, orderItems = [], orderCalculations = {} } = selectedOrder ?? {};
