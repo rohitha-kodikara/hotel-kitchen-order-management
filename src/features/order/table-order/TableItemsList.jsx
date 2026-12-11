@@ -9,7 +9,7 @@ const TableItemsList = ({
   onRemoveItem,
   tableOrderStatus,
 }) => {
-  if (tableOrderStatus === "pending") {
+  if (tableOrderStatus === "confirmed") {
     return (
       <div className="flex flex-col items-center justify-center gap-3 py-8 text-center text-neutral-500">
         <Clock4 size={35} aria-hidden="true" />
@@ -39,6 +39,14 @@ const TableItemsList = ({
       </div>
     );
   }
+  // if (tableOrderStatus === "served") {
+  //   return (
+  //     <div className="flex flex-col items-center justify-center gap-3 py-8 text-center text-neutral-500">
+  //       <Clock4 size={35} aria-hidden="true" />
+  //       <p className="text-indigo-700 font-medium">Order has been served.</p>
+  //     </div>
+  //   );
+  // }
 
   if (orderItems.length === 0) {
     return (

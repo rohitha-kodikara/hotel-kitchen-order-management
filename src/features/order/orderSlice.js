@@ -178,6 +178,18 @@ const orderSlice = createSlice({
       //set the order status to "served"
       order.orderStatus = "served";
       order.updatedAt = new Date().toISOString();
+
+      //clear entire table order items when the order is served
+      const now = new Date().toISOString();
+
+      // Start a fresh order for this table.
+      order.id = `#${state.nextOrderNumber}`;
+      state.nextOrderNumber += 1;
+      order.orderItems = [];
+      order.orderCalculations = {};
+      order.orderStatus = "pending";
+      order.createdAt = now;
+      order.updatedAt = now;
     },
   },
 });

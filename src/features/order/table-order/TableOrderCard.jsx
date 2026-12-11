@@ -89,6 +89,7 @@ const TableOrderCard = ({ currentTable }) => {
               handleClearOrder={handleClearOrder}
               handleSendToKitchen={handleSendToKitchen}
               tableOrderStatus={tableOrderStatus}
+              tableMainId={id}
             />
           </>
         )}

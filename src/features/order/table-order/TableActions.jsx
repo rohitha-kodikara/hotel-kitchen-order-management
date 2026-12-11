@@ -1,10 +1,25 @@
+import { useDispatch } from "react-redux";
 import OrderConfirmationDialog from "./OrderConfirmationDialog";
+import { updateOrderStatusToServed } from "../orderSlice";
 
 const TableActions = ({
   handleClearOrder,
   handleSendToKitchen,
   tableOrderStatus,
+  tableMainId,
 }) => {
+  const dispatch = useDispatch();
+  function handleMarkServed() {
+    dispatch(updateOrderStatusToServed({ id: tableMainId }));
+  }
+
+  const statusAction =
+    tableOrderStatus === "pending"
+      ? handleSendToKitchen
+      : tableOrderStatus === "ready"
+        ? handleMarkServed
+        : undefined;
+
   return (
     <div className="border-t border-neutral-200 px-5 py-5 bg-white">
       <div className="flex gap-3">
@@ -22,7 +37,7 @@ const TableActions = ({
         </button> */}
         <OrderConfirmationDialog
           tableOrderStatus={tableOrderStatus}
-          onClick={handleSendToKitchen}
+          onClick={statusAction}
         />
       </div>
     </div>

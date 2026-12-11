@@ -24,11 +24,17 @@ const OrderConfirmationDialog = ({ onClick, tableOrderStatus }) => {
       <AlertDialogTrigger
         render={
           <Button
-            disabled={tableOrderStatus === "preparing"}
+            disabled={!onClick}
             variant="outline"
             className="flex-[2] rounded-xl bg-green-300 py-6 text-sm font-semibold text-black hover:bg-green-600 hover:text-white transition  hover:shadow-md"
           >
-            Send to Kitchen
+            {tableOrderStatus === "pending"
+              ? "Send to Kitchen"
+              : tableOrderStatus === "ready"
+                ? "Serve"
+                : tableOrderStatus === "served"
+                  ? "Served"
+                  : "In Kitchen"}
           </Button>
         }
       />

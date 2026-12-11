@@ -2,9 +2,7 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   selectOrderItemsWithMenuDetails,
   updateOrderStatusToPreparing,
-  updateOrderStatusToServed,
 } from "@/features/order/orderSlice";
-import { SquareCheckBig } from "lucide-react";
 
 const ServeCard = ({ order }) => {
   const orderItems = useSelector((state) =>
@@ -17,9 +15,9 @@ const ServeCard = ({ order }) => {
   function handleMoveBack() {
     dispatch(updateOrderStatusToPreparing({ id: order.id }));
   }
-  function handleMarkServed() {
-    dispatch(updateOrderStatusToServed({ id: order.id }));
-  }
+  // function handleMarkServed() {
+  //   dispatch(updateOrderStatusToServed({ id: order.id }));
+  // }
 
   return (
     <div
@@ -56,8 +54,8 @@ const ServeCard = ({ order }) => {
           Move back
         </button>
         <button
-          onClick={handleMarkServed}
-          disabled={isServed}
+          // onClick={handleMarkServed}
+          disabled={true}
           className={`flex-[2] rounded-lg py-2 text-sm font-semibold text-green-900 hover:text-white ${
             isServed
               ? "bg-emerald-500 hover:bg-emerald-600 "
@@ -66,10 +64,10 @@ const ServeCard = ({ order }) => {
         >
           {isServed ? (
             <>
-              <span className="mr-2 text-white">✓ Done</span>
+              <span className="mr-2 text-white">✓ Served</span>
             </>
           ) : (
-            "Mark as served"
+            "Waiting for pickup"
           )}
         </button>
       </div>
