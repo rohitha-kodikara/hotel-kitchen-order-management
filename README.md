@@ -83,6 +83,11 @@ Because all three dashboards share the same Redux store, a change made by one us
 - **Show served** toggle to view completed orders
 
 ---
+## Redux Devtools shows the structure of each Slice.
+<img width="1883" height="920" alt="image" src="https://github.com/user-attachments/assets/8f0321a5-f254-4958-90df-1a38ea260615" />
+<img width="1812" height="921" alt="image" src="https://github.com/user-attachments/assets/890f8b68-2b0f-414d-a2b0-3a663354e46c" />
+<img width="1830" height="982" alt="image" src="https://github.com/user-attachments/assets/84510294-07f2-417d-bd31-066aa0bfbd18" />
+
 
 ## 🧗 Challenges Faced & How I Solved Them
 
