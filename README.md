@@ -3,7 +3,8 @@
 A café Point-of-Sale system built with **React + Redux Toolkit**, where waiters take orders, the kitchen prepares them, and the manager controls the menu.
 
 ---
-<img width="1895" height="952" alt="image" src="https://github.com/user-attachments/assets/6b62c98c-e394-4029-94f2-85cf1aa43bc9" />
+<img width="1917" height="997" alt="image" src="https://github.com/user-attachments/assets/2bf71827-c3cf-44b2-a87e-f9392401bc44" />
+
 
 
 ## 📌 Project Overview
