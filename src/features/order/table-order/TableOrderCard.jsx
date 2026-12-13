@@ -14,10 +14,12 @@ import {
 } from "../orderSlice";
 import { useDispatch } from "react-redux";
 
-const TableOrderCard = ({ currentTable }) => {
+const TableOrderCard = () => {
   const orderData = useSelector(selectExistingTables);
+  const currentTableId = useSelector((state) => state.order.selectedTableId);
+
   const selectedOrder = orderData.find(
-    (order) => order.tableId === currentTable?.id,
+    (order) => order.label === currentTableId,
   );
 
   const tableOrderStatus = selectedOrder?.orderStatus;
@@ -29,7 +31,7 @@ const TableOrderCard = ({ currentTable }) => {
   function handleQuantityChange(itemId, delta) {
     dispatch(
       updateItemQuantity({
-        tableId: currentTable.id,
+        tableId: currentTableId,
         itemId,
         delta,
       }),
@@ -39,7 +41,7 @@ const TableOrderCard = ({ currentTable }) => {
   function handleNoteChange(itemId, note) {
     dispatch(
       updateItemNote({
-        tableId: currentTable.id,
+        tableId: currentTableId,
         itemId,
         note,
       }),
@@ -49,24 +51,24 @@ const TableOrderCard = ({ currentTable }) => {
   function handleRemoveItem(itemId) {
     dispatch(
       removeItemFromTable({
-        tableId: currentTable.id,
+        tableId: currentTableId,
         itemId,
       }),
     );
   }
 
   function handleClearOrder() {
-    dispatch(clearOrderItems({ tableId: currentTable.id }));
+    dispatch(clearOrderItems({ tableId: currentTableId }));
   }
 
   function handleSendToKitchen() {
-    dispatch(sendOrderToKitchen({ tableId: currentTable.id }));
+    dispatch(sendOrderToKitchen({ tableId: currentTableId }));
   }
 
   return (
     <aside className="h-fit lg:sticky lg:top-6">
       <div className="overflow-hidden rounded-xl border border-neutral-300 bg-white shadow-sm">
-        {!currentTable ? (
+        {!currentTableId ? (
           <div className="px-5 py-25 text-center text-neutral-500">
             <p className="text-md font-medium">
               Select a Table and make a Order
@@ -74,7 +76,7 @@ const TableOrderCard = ({ currentTable }) => {
           </div>
         ) : (
           <>
-            <TableHeader currentTable={currentTable} id={id} />
+            <TableHeader id={id} />
             <TableItemsList
               orderItems={orderItems}
               onQuantityChange={handleQuantityChange}

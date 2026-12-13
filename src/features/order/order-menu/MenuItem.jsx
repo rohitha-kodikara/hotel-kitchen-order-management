@@ -1,6 +1,10 @@
-const MenuItem = ({ item, currentTable, handleAddItem }) => {
+import { useSelector } from "react-redux";
+
+const MenuItem = ({ item, handleAddItem }) => {
+  const currentTableId = useSelector((state) => state.order.selectedTableId);
+
   function displayEmptyTableMessage() {
-    if (!currentTable) {
+    if (!currentTableId) {
       alert("Please select a table before adding items to the order.");
     } else {
       handleAddItem(item);

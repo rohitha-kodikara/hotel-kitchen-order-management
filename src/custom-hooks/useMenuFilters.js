@@ -1,5 +1,5 @@
 // import { useSelector } from "react-redux";
-// import { menuItems } from "../data/data";
+import { menuItems } from "../data/data";
 //import { useSelector } from "react-redux";
 import { useSelector } from "react-redux";
 import { useSearchParams } from "react-router-dom";
@@ -9,7 +9,7 @@ export function useMenuFilters() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   //getting the menu items from the redux store
-  const menuItems = useSelector((state) => state.menu.menuItems);
+  //const menuItems = useSelector((state) => state.menu.menuItems);
 
   //getting the values from the URL
   const searchQuery = searchParams.get("search") || "";

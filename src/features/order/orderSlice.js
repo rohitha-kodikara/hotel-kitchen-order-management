@@ -1,16 +1,23 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { createSelector } from "@reduxjs/toolkit";
+import { menuItems } from "../../data/data";
 
 const initialState = {
   tableOrders: [],
   takeawayOrders: [],
   nextOrderNumber: 1000,
+  selectedTableId: null,
 };
 
 const orderSlice = createSlice({
   name: "order",
   initialState,
   reducers: {
+    //to manage currentTable in redux store instead of local state in OrderDashboard.jsx
+    setCurrentTable: (state, action) => {
+      state.selectedTableId = action.payload.id;
+    },
+
     createTable: (state, action) => {
       const id = `#${state.nextOrderNumber}`;
       state.nextOrderNumber += 1;
@@ -19,7 +26,6 @@ const orderSlice = createSlice({
       state.tableOrders.push({
         ...action.payload,
         id,
-        tableId: action.payload.id,
         orderItems: [],
         createdAt: now,
         updatedAt: now,
@@ -34,7 +40,6 @@ const orderSlice = createSlice({
       state.takeawayOrders.push({
         ...action.payload,
         id,
-        tableId: action.payload.id,
         orderItems: [],
         createdAt: new Date().toISOString(),
         orderCalculations: {},
@@ -198,11 +203,19 @@ const orderSlice = createSlice({
 const selectTableOrders = (state) => state.order.tableOrders;
 const selectTakeawayOrders = (state) => state.order.takeawayOrders;
 
+//assigning predefined values
+
 //memoizing to avoid unnecessary re-renders when the state
 // changes
 export const selectExistingTables = createSelector(
   [selectTableOrders, selectTakeawayOrders],
   (tableOrders, takeawayOrders) => [...tableOrders, ...takeawayOrders],
+);
+
+export const currentTableOrder = createSelector(
+  [selectExistingTables, (_state, tableId) => tableId],
+  (existingOrders, tableId) =>
+    existingOrders.find((order) => order.tableId === tableId),
 );
 
 //geting the orders where order status is "confirmed" and "preparing"
@@ -233,7 +246,8 @@ export const selectReadyToServeTableOrders = createSelector(
 );
 
 //getting data to the kitchen dashboard data with the item names
-const selectMenuItems = (state) => state.menu.menuItems;
+// const selectMenuItems = (state) => state.menu.menuItems;
+const selectMenuItems = () => menuItems;
 const selectOrder = (_state, order) => order;
 
 export const selectOrderItemsWithMenuDetails = createSelector(
@@ -246,6 +260,7 @@ export const selectOrderItemsWithMenuDetails = createSelector(
 );
 
 export const {
+  setCurrentTable,
   createTable,
   createTakeaway,
   addItemToTable,

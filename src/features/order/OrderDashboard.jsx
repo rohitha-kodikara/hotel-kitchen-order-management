@@ -4,21 +4,23 @@ import OrderMenu from "./order-menu/OrderMenu";
 import TableOrderCard from "./table-order/TableOrderCard";
 import { useMenuFilters } from "../../custom-hooks/useMenuFilters";
 import Header from "./Header";
-import { useState } from "react";
+
 import { useDispatch, useSelector } from "react-redux";
-import { addItemToTable, selectExistingTables } from "./orderSlice";
+import { addItemToTable, currentTableOrder } from "./orderSlice";
 
 const OrderDashboard = () => {
   //getting the current table/takeaway data.
-  const [currentTable, setCurrentTable] = useState(null);
+  // const [currentTable, setCurrentTable] = useState(null);
   //used this hook to use same logic for filtering search and category filter.
   const { updateSearchParams, filteredItems, menuCategory } = useMenuFilters();
 
-  const selectedOrder = useSelector(selectExistingTables).find(
-    (order) => order.tableId === currentTable?.id,
-  );
+  // const selectedOrder = useSelector(selectExistingTables).find(
+  //   (order) => order.tableId === currentTable?.id,
+  // );
 
   const dispatch = useDispatch();
+
+  const selectedTableData = useSelector(currentTableOrder);
 
   // console.log(itemsInCurrentTable);
   //get the related table to check whether the added items
@@ -26,14 +28,14 @@ const OrderDashboard = () => {
   // If not, then add the item to the order.
 
   function handleAddItem(item) {
-    if (selectedOrder?.orderStatus === "confirmed") {
+    if (selectedTableData?.orderStatus === "confirmed") {
       alert(
         "This Table/Takeaway order has already been confirmed. You cannot add items to it.",
       );
       return;
     }
 
-    const alreadyAdded = (selectedOrder?.orderItems ?? []).some(
+    const alreadyAdded = (selectedTableData?.orderItems ?? []).some(
       (orderItem) => orderItem.itemId === item.id,
     );
 
@@ -42,7 +44,9 @@ const OrderDashboard = () => {
       return;
     }
 
-    dispatch(addItemToTable({ tableId: currentTable.id, itemId: item.id }));
+    dispatch(
+      addItemToTable({ tableId: selectedTableData.id, itemId: item.id }),
+    );
   }
 
   return (
@@ -54,8 +58,8 @@ const OrderDashboard = () => {
           <Header updateSearchParams={updateSearchParams} />
           {/* Table picker card */}
           <TablePicker
-            setCurrentTable={setCurrentTable}
-            currentTable={currentTable}
+          // setCurrentTable={setCurrentTable}
+          // currentTable={currentTable}
           />
 
           {/* Category chips + Menu grid merged card */}
@@ -63,13 +67,15 @@ const OrderDashboard = () => {
             filteredMenuItems={filteredItems}
             updateSearchParams={updateSearchParams}
             menuCategory={menuCategory}
-            currentTable={currentTable}
+            // currentTable={currentTable}
             handleAddItem={handleAddItem}
           />
         </div>
 
         {/* Right: current order - contained card */}
-        <TableOrderCard currentTable={currentTable} />
+        <TableOrderCard
+        //  currentTable={currentTable}
+        />
       </div>
     </section>
   );

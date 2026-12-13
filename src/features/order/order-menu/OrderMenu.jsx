@@ -5,7 +5,6 @@ const OrderMenu = ({
   filteredMenuItems,
   updateSearchParams,
   menuCategory,
-  currentTable,
   handleAddItem,
 }) => {
   return (
@@ -18,7 +17,6 @@ const OrderMenu = ({
       {/* Menu grid below */}
       <MenuItemList
         filteredMenuItems={filteredMenuItems}
-        currentTable={currentTable}
         handleAddItem={handleAddItem}
       />
     </div>
