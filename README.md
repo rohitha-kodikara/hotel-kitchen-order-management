@@ -32,19 +32,6 @@ Because all three dashboards share the same Redux store, a change made by one us
 
 ## ✨ Project Features
 
-### 🧑‍🍳 Chef – Kitchen Dashboard
-
-- View all orders sent from the floor on a **Kitchen board** with three columns: **New**, **Preparing** and **Ready to serve**
-- Each column shows a live **order count**
-- Order cards show the order number, table (or takeaway), time since the order was placed, items with quantities, and notes
-- Move orders through the workflow: **Start preparing → Mark ready → Mark served**
-- **Move back** an order to the previous stage if a mistake was made
-- Tick off **individual items** while an order is being prepared
-- Orders that take too long are flagged as **late**
-- **Search** orders by table or item name
-- **Sort** orders (oldest first)
-- **Show served** toggle to view completed orders
-
 ### 🧑‍💼 Manager – Menu Manager Dashboard
 
 - **Add new items** with name, category, price (Rs.), prep time (minutes) and emoji
@@ -70,6 +57,20 @@ Because all three dashboards share the same Redux store, a change made by one us
 - **Send to Kitchen** – the order appears instantly on the chef's board
 - Once sent, the order is locked and shows an **"In Kitchen"** status
 - **Clear order** to start over
+  
+
+### 🧑‍🍳 Chef – Kitchen Dashboard
+
+- View all orders sent from the floor on a **Kitchen board** with three columns: **New**, **Preparing** and **Ready to serve**
+- Each column shows a live **order count**
+- Order cards show the order number, table (or takeaway), time since the order was placed, items with quantities, and notes
+- Move orders through the workflow: **Start preparing → Mark ready → Mark served**
+- **Move back** an order to the previous stage if a mistake was made
+- Tick off **individual items** while an order is being prepared
+- Orders that take too long are flagged as **late**
+- **Search** orders by table or item name
+- **Sort** orders (oldest first)
+- **Show served** toggle to view completed orders
 
 ---
 
