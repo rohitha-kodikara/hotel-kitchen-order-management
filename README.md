@@ -3,6 +3,8 @@
 A café Point-of-Sale system built with **React + Redux Toolkit**, where waiters take orders, the kitchen prepares them, and the manager controls the menu.
 
 ---
+<img width="1895" height="952" alt="image" src="https://github.com/user-attachments/assets/6b62c98c-e394-4029-94f2-85cf1aa43bc9" />
+
 
 ## 📌 Project Overview
 
@@ -33,6 +35,8 @@ Because all three dashboards share the same Redux store, a change made by one us
 ## ✨ Project Features
 
 ### 🧑‍💼 Manager – Menu Manager Dashboard
+<img width="1886" height="1020" alt="image" src="https://github.com/user-attachments/assets/b7958b32-a92c-429f-a95e-0da77254dfd5" />
+
 
 - **Add new items** with name, category, price (Rs.), prep time (minutes) and emoji
 - Set whether an item is **available to order**
@@ -45,6 +49,8 @@ Because all three dashboards share the same Redux store, a change made by one us
 - **Filter** by category or by **sold out only**
 
 ### 🧑‍🍽️ Waiter – Order Dashboard
+<img width="1896" height="1011" alt="image" src="https://github.com/user-attachments/assets/cf47a533-4bc9-4d89-a7df-8ad272cad43d" />
+
 
 - Pick a **table** (Table 1–5) or choose **Takeaway**
 - Browse the menu with **category filters** (Coffee, Tea, Bakery, Brunch, Cold drinks)
@@ -61,6 +67,8 @@ Because all three dashboards share the same Redux store, a change made by one us
   
 
 ### 🧑‍🍳 Chef – Kitchen Dashboard
+<img width="1907" height="975" alt="image" src="https://github.com/user-attachments/assets/9229f28d-8e73-4086-8fcc-d67885756706" />
+
 
 - View all orders sent from the floor on a **Kitchen board** with three columns: **New**, **Preparing** and **Ready to serve**
 - Each column shows a live **order count**
