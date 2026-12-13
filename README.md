@@ -6,9 +6,8 @@ A café Point-of-Sale system built with **React + Redux Toolkit**, where waiters
 
 ## 📌 Project Overview
 
-> **Please note:** The UI of this project was **generated with AI**. The authentication part (login) is also **not a focus** of this project and is only a simple mock to switch between user roles.
->
 > This project was built **mainly to practice Redux state management** — designing slices, sharing state between different dashboards, and keeping the whole app in sync.
+> **Please note:** The UI of this project was **generated with AI**. The authentication part (login) is also **not a focus** of this project and is only a simple mock to switch between user roles.
 
 Brew & Co POS has three types of users, and each one has their own dashboard:
 
